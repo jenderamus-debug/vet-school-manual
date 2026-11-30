@@ -203,14 +203,25 @@ async function lect(id){
   const r=await fetch("data/"+id+".json");cache[id]=await r.json();return cache[id];
 }
 const packP={};
-function imgPath(id,n){return /^[0-9a-f]{12}\.jpg$/.test(n)?"img/_c/"+n:"img/"+id+"/"+n}
-async function withImgs(id){
+const _PK={},_CK={},_UR={};
+function _pk(id){return _PK[id]||(_PK[id]=fetch("img/"+id+".pk.json").then(r=>r.json()))}
+function _chunk(id,k){const key=id+"."+k;return _CK[key]||(_CK[key]=fetch("img/"+id+"."+k+".bin").then(r=>r.arrayBuffer()))}
+async function imgUrl(id,n){
+  const key=id+"/"+n;if(_UR[key])return _UR[key];
+  const p=(await _pk(id))[n];if(!p)throw new Error("missing");
+  const b=await _chunk(id,p[0]);
+  return _UR[key]=URL.createObjectURL(new Blob([b.slice(p[1],p[1]+p[2])],{type:"image/jpeg"}));
+}
+async function withImgs(id,only){
   const d=await lect(id);
-  if(d._u)return d;
-  d._u={};
-  const names=Array.isArray(d.pack)?d.pack:Object.keys(d.pack||{});
-  names.forEach(n=>{d._u[n]=imgPath(id,n)});
+  d._u=d._u||{};
+  const names=only||(Array.isArray(d.pack)?d.pack:Object.keys(d.pack||{}));
+  await Promise.all(names.filter(n=>!d._u[n]).map(async n=>{try{d._u[n]=await imgUrl(id,n)}catch(e){}}));
   return d;
+}
+function namesOf(d,c){
+  if(c[1]===0){const p=d.pages[c[2]-1];return p?p.imgs:[]}
+  const cd=d.cards[c[2]];return cd?[...(cd.f+cd.b).matchAll(/img\/([\w.\-]+)/g)].map(m=>m[1]):[];
 }
 function kindLabel(c){const m=IDX[c[0]];if(m.guide)return["Study guide","guide"];return c[1]===0?["Slide notes","pg"]:["Anki card","card"]}
 function imgsOf(d,c){
@@ -271,7 +282,7 @@ async function doSearch(){
   const io=new IntersectionObserver(es=>{es.forEach(en=>{
     if(!en.isIntersecting)return;io.unobserve(en.target);
     const div=en.target,c=div._c,m=div._m;
-    withImgs(m.id).then(d=>{const im=imgsOf(d,c).slice(0,3);div.querySelector(".thumbs").innerHTML=im.map(s=>`<img src="${s}" alt="">`).join("")}).catch(()=>{});
+    lect(m.id).then(d=>withImgs(m.id,namesOf(d,c).slice(0,3))).then(d=>{const im=imgsOf(d,c).slice(0,3);div.querySelector(".thumbs").innerHTML=im.map(s=>`<img src="${s}" alt="">`).join("")}).catch(()=>{});
   })},{rootMargin:"300px"});
   hits.slice(0,40).forEach(([i],k)=>{
     const c=CH[i],m=IDX[c[0]],[kl,kc]=kindLabel(c);

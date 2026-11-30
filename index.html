@@ -127,9 +127,18 @@ function snippet(text,qt){
   return(st>0?"...":"")+sn+"...";
 }
 /* images */
-function imgPath(id,n){return /^[0-9a-f]{12}\.jpg$/.test(n)?"img/_c/"+n:"img/"+id+"/"+n}
+const _PK={},_CK={},_UR={};
+function _pk(id){return _PK[id]||(_PK[id]=fetch("img/"+id+".pk.json").then(r=>r.json()))}
+function _chunk(id,k){const key=id+"."+k;return _CK[key]||(_CK[key]=fetch("img/"+id+"."+k+".bin").then(r=>r.arrayBuffer()))}
+async function imgUrl(id,n){
+  const key=id+"/"+n;if(_UR[key])return _UR[key];
+  const p=(await _pk(id))[n];if(!p)throw new Error("missing");
+  const b=await _chunk(id,p[0]);
+  return _UR[key]=URL.createObjectURL(new Blob([b.slice(p[1],p[1]+p[2])],{type:"image/jpeg"}));
+}
 async function loadFig(f){
-  const l=f.dataset.l,n=f.dataset.i,u=imgPath(l,n);
+  const l=f.dataset.l,n=f.dataset.i;
+  let u;try{u=await imgUrl(l,n)}catch(e){const p=f.querySelector(".ph");if(p)p.textContent="Image unavailable";return}
   const im=new Image();im.alt=f.querySelector("figcaption").textContent;
   im.onerror=()=>{const p=f.querySelector(".ph");if(p)p.textContent="Image unavailable"};
   im.onload=()=>{const p=f.querySelector(".ph");if(p)f.replaceChild(im,p)};
