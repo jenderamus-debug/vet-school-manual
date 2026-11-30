@@ -179,7 +179,7 @@ function entry(id,secId){
   const ei=E.indexOf(e);toc(id);
   const sibs=M.chapters.find(c=>c.entries.includes(e)).entries;const k=sibs.indexOf(e);
   const pv=sibs[k-1],nx=sibs[k+1];
-  let h=askHtml()+'<article><div class="tags">'+e.species.map(s=>'<span class="tag">'+s+'</span>').join("")+'</div><h1>'+esc(e.title)+'</h1><div class="srcline">Source: <a href="library.html#'+e.src+'">original lecture notes, slides and cards</a></div>';
+  let h=askHtml()+'<article><div class="tags">'+e.species.map(s=>'<span class="tag">'+s+'</span>').join("")+'</div><h1>'+esc(e.title)+'</h1><div class="srcline">Source: '+e.src.split(",").map(function(s,i){s=s.trim();return '<a href="library.html#'+s+'">'+(i==0?'original lecture notes, slides and cards':(TITLES[s]||'source '+(i+1)))+'</a>'}).join(' &middot; ')+'</div>';
   h+='<div class="otp"><b>On this page</b><br>';
   e.secs.forEach(s=>{h+='<a href="#/'+id+'/'+s.id+'">'+esc(s.h)+'</a>';s.subs.forEach(x=>h+='<a href="#/'+id+'/'+x[0]+'" style="font-weight:400;font-size:13px">'+esc(x[1].replace(/:.*$/,""))+'</a>')});
   h+="</div>";
@@ -230,7 +230,7 @@ $("#home").onclick=()=>{location.hash="#/"};
 $("#asktoggle").onclick=()=>{askOn=!askOn;$("#asktoggle").textContent=askOn?"Hide Ask":"Ask";route()};
 window.addEventListener("hashchange",route);
 (async()=>{
-  try{M=await(await fetch("manual.json")).json()}catch(e){$("#main").innerHTML='<div class="box">Could not load the manual.</div>';return}
+  try{M=await(await fetch("manual.json")).json();TITLES=M.srcTitles||{}}catch(e){$("#main").innerHTML='<div class="box">Could not load the manual.</div>';return}
   M.chapters.forEach(c=>c.entries.forEach(e=>{E.push(e);byId[e.id]=e}));
   buildIndex();route();
   try{if(window.claude&&window.claude.use){const s=await window.claude.use("sample");if(s){sample=s;$("#asktoggle").style.display=""}}}catch(e){}
