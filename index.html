@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vet School Manual</title>
+<style>
+:root{--bg:#fbe4ec;--panel:#fff3f7;--card:#fff;--maroon:#7b1e3a;--maroon-d:#5a1229;--pink:#e9a7bd;--pink-l:#f6cbd9;--ink:#2b1520;--muted:#7a5a66;--line:#efc3d2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:16.5px;line-height:1.62}
+a{color:var(--maroon)}
+button{font:inherit;cursor:pointer}
+header{background:var(--maroon);color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;position:sticky;top:0;z-index:30;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header h1{margin:0;font-size:19px;cursor:pointer;white-space:nowrap}
+.sb{flex:1;min-width:220px;display:flex;gap:8px}
+.sb input{flex:1;padding:9px 13px;border-radius:8px;border:2px solid var(--pink);font-size:16px;background:#fff;color:var(--ink);font-family:inherit}
+.sb input:focus{outline:none;border-color:#fff}
+.btn{background:var(--pink);color:var(--maroon-d);border:0;border-radius:8px;padding:8px 14px;font-weight:600;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.btn:hover{background:var(--pink-l)}
+.btn.ghost{background:transparent;color:#fff;border:2px solid var(--pink)}
+.btn.dark{background:var(--maroon-d);color:#fff}
+.lk{color:#fff;font-size:14px;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{display:flex;gap:20px;max-width:1320px;margin:0 auto;padding:18px 18px 60px}
+nav.toc{width:270px;flex:none;position:sticky;top:76px;align-self:flex-start;max-height:calc(100vh - 90px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px}
+nav.toc h4{margin:12px 0 6px;font-size:11.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--maroon)}
+nav.toc h4:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--pink);background:#fff;color:var(--maroon-d);border-radius:999px;padding:3px 11px;font-size:13px}
+.chip.on{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+.chap{font-weight:700;color:var(--maroon-d);margin:6px 0 4px}
+.el a{display:block;padding:5px 8px;border-radius:7px;text-decoration:none;color:var(--ink);line-height:1.3}
+.el a:hover{background:var(--pink-l)}
+.el a.cur{background:var(--maroon);color:#fff}
+main{flex:1;min-width:0}
+article,.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 34px 34px}
+article h1{font-size:30px;line-height:1.2;margin:0 0 8px;color:var(--maroon-d)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.tag{background:var(--pink-l);color:var(--maroon-d);border-radius:5px;padding:1px 9px;font-size:12.5px;font-weight:700}
+.srcline{font-size:13.5px;color:var(--muted);margin-bottom:14px;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.otp{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:12px 0 6px;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px}
+.otp a{display:inline-block;margin:2px 12px 2px 0;text-decoration:none;font-weight:600}
+article h2{font-size:23px;color:var(--maroon);border-bottom:3px solid var(--pink);padding-bottom:4px;margin:34px 0 10px}
+article h3{font-size:18.5px;color:var(--maroon-d);margin:24px 0 6px;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+article ul,article ol{padding-left:22px;margin:6px 0 10px}
+article li{margin:3px 0}
+article li ul{margin:3px 0}
+article p{margin:8px 0}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+th{background:var(--maroon);color:#fff;text-align:left;padding:7px 10px}
+td{border:1px solid var(--line);padding:6px 10px;vertical-align:top}
+tr:nth-child(even) td{background:var(--panel)}
+figure{margin:14px 0;text-align:center}
+figure img{max-width:100%;max-height:460px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:zoom-in}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:4px;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.ph{height:120px;display:flex;align-items:center;justify-content:center;color:var(--muted);background:var(--panel);border-radius:8px;font-size:13px}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:30px;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.pn a{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:var(--maroon-d);font-weight:600}
+.pn a small{display:block;color:var(--muted);font-weight:400}
+.xl{font-weight:600}
+mark{background:#ffd3e1;border-radius:3px;padding:0 2px}
+.res{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:10px;cursor:pointer;display:block;text-decoration:none;color:inherit}
+.res:hover{border-color:var(--maroon)}
+.res b{color:var(--maroon-d)}
+.res .m{font-size:12.5px;color:var(--muted);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.askbox{background:var(--panel);border:2px solid var(--pink);border-radius:12px;padding:14px;margin-bottom:14px;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.askbox textarea{width:100%;min-height:62px;padding:10px;border-radius:8px;border:1px solid var(--pink);font:inherit;background:#fff}
+.answer{white-space:pre-wrap;margin-top:12px;background:#fff;border-left:5px solid var(--maroon);padding:10px 14px;border-radius:6px;font-family:Georgia,serif}
+.cc{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px}
+.hint{color:var(--muted);font-size:13.5px;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.zoom{position:fixed;inset:0;background:rgba(40,10,22,.88);z-index:50;display:flex;align-items:center;justify-content:center;cursor:zoom-out}
+.zoom img{max-width:94vw;max-height:94vh;background:#fff;border-radius:6px}
+@media(max-width:860px){.wrap{flex-direction:column}nav.toc{position:static;width:auto;max-height:none}article,.box{padding:18px}}
+@media print{header,nav.toc,.pn,.otp{display:none}.wrap{display:block}article{border:0;padding:0}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+<h1 id="home">Vet School Manual</h1>
+<div class="sb"><input id="q" type="search" placeholder="Search the manual (try: murmur grade, pimobendan, tamponade)"><button class="btn" id="go">Search</button></div>
+<button class="btn ghost" id="asktoggle" style="display:none">Ask</button>
+<a class="lk" href="library.html">Source library</a>
+</header>
+<div class="wrap">
+<nav class="toc" id="toc"></nav>
+<main id="main"></main>
+</div>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let M=null,E=[],byId={},species=null,sample=null,askOn=false,TITLES={};
+const STOP=new Set("the a an of and or to in is are for with on by at as it be this that from vs".split(" "));
+const toks=s=>(s.toLowerCase().match(/[a-z0-9]+/g)||[]).filter(w=>!STOP.has(w));
+const stem=w=>w.length>4?w.replace(/(ing|ed|es|s)$/,""):w;
+let DOCS=[],DF={},AVG=1;
+function buildIndex(){
+  DOCS=[];DF={};
+  E.forEach((e,ei)=>e.secs.forEach(s=>{
+    const t=toks(e.title+" "+e.keywords+" "+s.h+" "+s.text).map(stem);
+    const tf={};t.forEach(w=>tf[w]=(tf[w]||0)+1);
+    const hd=new Set(toks(e.title+" "+e.keywords+" "+s.h).map(stem));
+    DOCS.push({ei,s,tf,len:t.length,hd});
+    Object.keys(tf).forEach(w=>DF[w]=(DF[w]||0)+1);
+  }));
+  AVG=DOCS.reduce((a,d)=>a+d.len,0)/DOCS.length;
+}
+function search(q){
+  const qt=[...new Set(toks(q).map(stem))];if(!qt.length)return[];
+  const N=DOCS.length;
+  return DOCS.map(d=>{
+    let sc=0;
+    qt.forEach(w=>{const f=d.tf[w]||0;if(!f)return;
+      const idf=Math.log(1+(N-(DF[w]||0)+.5)/((DF[w]||0)+.5));
+      sc+=idf*(f*2.2)/(f+1.2*(.25+.75*d.len/AVG))+(d.hd.has(w)?idf*1.5:0)});
+    return[d,sc]}).filter(x=>x[1]>0&&species?filterSp(x[0].ei)&&x[1]>0:x[1]>0).sort((a,b)=>b[1]-a[1]);
+}
+function filterSp(ei){return !species||E[ei].species.includes(species)}
+function snippet(text,qt){
+  const lower=text.toLowerCase();let pos=-1;
+  for(const w of qt){const i=lower.indexOf(w);if(i>=0){pos=i;break}}
+  const st=Math.max(0,(pos<0?0:pos)-90);let sn=text.slice(st,st+300);
+  sn=esc(sn);
+  if(qt.length){const rx=new RegExp("("+qt.map(w=>w.replace(/[^a-z0-9]/g,"")).filter(Boolean).join("|")+")[a-z0-9]*","gi");sn=sn.replace(rx,m=>"<mark>"+m+"</mark>")}
+  return(st>0?"...":"")+sn+"...";
+}
+/* images */
+function imgPath(id,n){return /^[0-9a-f]{12}\.jpg$/.test(n)?"img/_c/"+n:"img/"+id+"/"+n}
+async function loadFig(f){
+  const l=f.dataset.l,n=f.dataset.i,u=imgPath(l,n);
+  const im=new Image();im.alt=f.querySelector("figcaption").textContent;
+  im.onerror=()=>{const p=f.querySelector(".ph");if(p)p.textContent="Image unavailable"};
+  im.onload=()=>{const p=f.querySelector(".ph");if(p)f.replaceChild(im,p)};
+  im.addEventListener("click",()=>{const z=document.createElement("div");z.className="zoom";z.innerHTML='<img src="'+u+'">';z.onclick=()=>z.remove();document.body.appendChild(z)});
+  im.src=u;
+}
+let io=null;
+function watchFigs(){
+  if(io)io.disconnect();
+  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);loadFig(e.target)}}),{rootMargin:"600px"});
+  document.querySelectorAll("figure[data-l]").forEach(f=>io.observe(f));
+}
+/* views */
+function toc(cur){
+  const sp=[...new Set(E.flatMap(e=>e.species))];
+  let h='<h4>Species</h4><div class="chips"><button class="chip'+(!species?" on":"")+'" data-sp="">All</button>'+sp.map(s=>'<button class="chip'+(species===s?" on":"")+'" data-sp="'+s+'">'+s+'</button>').join("")+'</div>';
+  M.chapters.forEach(c=>{
+    h+='<h4>Chapter</h4><div class="chap">'+esc(c.title)+'</div><div class="el">';
+    c.entries.filter(e=>filterSp(E.indexOf(e))).forEach(e=>{h+='<a href="#/'+e.id+'"'+(e.id===cur?' class="cur"':"")+'>'+esc(e.title.replace(/:.*$/,""))+'</a>'});
+    h+="</div>";
+  });
+  $("#toc").innerHTML=h;
+  $("#toc").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{species=b.dataset.sp||null;route()});
+}
+function home(){
+  toc(null);
+  let h='<div class="box"><h1 style="margin:0 0 6px;color:var(--maroon-d)">Vet School Manual</h1><p class="hint" style="margin-top:0">Everything from the lectures and guides, rewritten into one reference organized by body system. Every statement comes from your notes. Pick a chapter, filter by species, or search.</p></div><div style="height:14px"></div>';
+  M.chapters.forEach(c=>{
+    const es=c.entries.filter(e=>filterSp(E.indexOf(e)));
+    h+='<div class="cc"><h2 style="margin:0 0 4px;color:var(--maroon)">'+esc(c.title)+'</h2><div class="hint" style="margin-bottom:8px">'+es.length+' entries. Pilot chapter: tell me what to change in the format before the rest are built.</div>';
+    es.forEach(e=>h+='<div style="margin:5px 0"><a href="#/'+e.id+'"><b>'+esc(e.title)+'</b></a> '+e.species.map(s=>'<span class="tag">'+s+'</span>').join(" ")+'</div>');
+    h+="</div>";
+  });
+  $("#main").innerHTML=askHtml()+h;bindAsk();window.scrollTo(0,0);
+}
+function entry(id,secId){
+  const e=byId[id];if(!e)return home();
+  const ei=E.indexOf(e);toc(id);
+  const sibs=M.chapters.find(c=>c.entries.includes(e)).entries;const k=sibs.indexOf(e);
+  const pv=sibs[k-1],nx=sibs[k+1];
+  let h=askHtml()+'<article><div class="tags">'+e.species.map(s=>'<span class="tag">'+s+'</span>').join("")+'</div><h1>'+esc(e.title)+'</h1><div class="srcline">Source: <a href="library.html#'+e.src+'">original lecture notes, slides and cards</a></div>';
+  h+='<div class="otp"><b>On this page</b><br>';
+  e.secs.forEach(s=>{h+='<a href="#/'+id+'/'+s.id+'">'+esc(s.h)+'</a>';s.subs.forEach(x=>h+='<a href="#/'+id+'/'+x[0]+'" style="font-weight:400;font-size:13px">'+esc(x[1].replace(/:.*$/,""))+'</a>')});
+  h+="</div>";
+  e.secs.forEach(s=>{h+='<h2 id="'+s.id+'">'+esc(s.h)+"</h2>"+s.html});
+  h+='<div class="pn">'+(pv?'<a href="#/'+pv.id+'"><small>Previous</small>'+esc(pv.title.replace(/:.*$/,""))+"</a>":"<span></span>")+(nx?'<a href="#/'+nx.id+'" style="text-align:right"><small>Next</small>'+esc(nx.title.replace(/:.*$/,""))+"</a>":"<span></span>")+"</div></article>";
+  $("#main").innerHTML=h;bindAsk();watchFigs();
+  if(secId){const el=document.getElementById(secId);if(el)setTimeout(()=>el.scrollIntoView(),50)}else window.scrollTo(0,0);
+}
+function results(q){
+  toc(null);
+  const qt=[...new Set(toks(q).map(stem))];
+  const rs=search(q).slice(0,25);
+  let h='<div class="box"><b>'+rs.length+' results for "'+esc(q)+'"</b>'+(species?' <span class="hint">(species: '+species+')</span>':"")+'</div><div style="height:12px"></div>';
+  if(!rs.length)h+='<div class="box">Nothing in the manual matches that yet. The manual only has the chapters that have been built so far; the Source library searches every lecture.</div>';
+  rs.forEach(([d])=>{const e=E[d.ei];h+='<a class="res" href="#/'+e.id+'/'+d.s.id+'"><b>'+esc(d.s.h)+'</b><div class="m">'+esc(e.title)+'</div><div>'+snippet(d.s.text,qt)+"</div></a>"});
+  $("#main").innerHTML=h;window.scrollTo(0,0);
+}
+function route(){
+  const p=location.hash.replace(/^#\/?/,"").split("/");
+  if(p[0]==="search")return results(decodeURIComponent(p.slice(1).join("/")));
+  if(p[0]&&byId[p[0]])return entry(p[0],p[1]);
+  home();
+}
+/* ask */
+function askHtml(){
+  if(!sample||!askOn)return"";
+  return'<div class="askbox"><div style="font-weight:700;color:var(--maroon);margin-bottom:6px">Ask the manual</div><textarea id="aq" placeholder="Ask in plain language, for example: how do I stage a dog with MMVD and when do I start pimobendan?"></textarea><div style="margin-top:8px"><button class="btn dark" id="ago">Ask</button> <span class="hint">Answers use only the manual text.</span></div><div id="aout"></div></div>';
+}
+function bindAsk(){const b=$("#ago");if(!b)return;b.onclick=ask;$("#aq").addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter")ask()})}
+async function ask(){
+  const q=$("#aq").value.trim();if(!q||!sample)return;
+  const out=$("#aout");out.innerHTML='<div class="answer">Thinking...</div>';
+  const rs=search(q).slice(0,8);
+  if(!rs.length){out.innerHTML='<div class="answer">The manual does not cover that yet.</div>';return}
+  let ctx="";rs.forEach(([d],i)=>{ctx+="["+(i+1)+"] ("+E[d.ei].title+": "+d.s.h+")\n"+d.s.text.slice(0,3500)+"\n\n"});
+  const prompt="You are helping a veterinary student look things up in her own reference manual. Answer the question using ONLY the excerpts below. If they do not contain the answer, say the manual does not cover it yet. Be direct and organized with short bullets when listing, and cite excerpt numbers in square brackets.\n\nExcerpts:\n"+ctx+"Question: "+q;
+  try{
+    const r=await sample(prompt,{modelTier:"default",cache:false,onText:({text})=>{out.innerHTML='<div class="answer"></div>';out.firstChild.textContent=text}});
+    out.innerHTML='<div class="answer"></div><div style="margin-top:8px"></div>';
+    out.querySelector(".answer").textContent=r.text;
+    const sr=out.lastChild;
+    rs.forEach(([d],i)=>{const e=E[d.ei];sr.insertAdjacentHTML("beforeend",'<a class="res" style="padding:6px 10px;margin-bottom:6px" href="#/'+e.id+'/'+d.s.id+'"><b>['+(i+1)+']</b> '+esc(e.title)+' <span class="hint">'+esc(d.s.h)+"</span></a>")});
+  }catch(e){out.innerHTML='<div class="answer"></div>';out.firstChild.textContent=(e&&e.code==="rate_limited")?"Too many questions at once. Wait a moment and try again.":"Asking is not available right now."}
+}
+$("#go").onclick=()=>{const q=$("#q").value.trim();if(q)location.hash="#/search/"+encodeURIComponent(q)};
+$("#q").addEventListener("keydown",e=>{if(e.key==="Enter")$("#go").click()});
+$("#home").onclick=()=>{location.hash="#/"};
+$("#asktoggle").onclick=()=>{askOn=!askOn;$("#asktoggle").textContent=askOn?"Hide Ask":"Ask";route()};
+window.addEventListener("hashchange",route);
+(async()=>{
+  try{M=await(await fetch("manual.json")).json()}catch(e){$("#main").innerHTML='<div class="box">Could not load the manual.</div>';return}
+  M.chapters.forEach(c=>c.entries.forEach(e=>{E.push(e);byId[e.id]=e}));
+  buildIndex();route();
+  try{if(window.claude&&window.claude.use){const s=await window.claude.use("sample");if(s){sample=s;$("#asktoggle").style.display=""}}}catch(e){}
+})();
+})();
+</script>
+</body>
+</html>
