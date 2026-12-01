@@ -1,5 +1,5 @@
 {
-  "name": "vet-school-manual",
+  "name": "dvm-notebook",
   "main": "worker.js",
   "compatibility_date": "2025-01-15",
   "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
