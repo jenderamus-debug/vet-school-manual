@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Library - DVM Notebook</title>
+<title>Cards &amp; Guides - DVM Notebook</title>
 <style>
 :root{
   --bg:#f2e7e9; --panel:#faf4f5; --card:#ffffff; --maroon:#6b1530; --maroon-d:#470c1e;
@@ -51,7 +51,7 @@ main{flex:1;min-width:0}
 .src{font-size:13px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
 .src:hover{border-color:var(--maroon)}
 .badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;border-radius:5px;padding:1px 7px;margin-right:6px;color:#fff;background:var(--maroon)}
-.badge.card{background:#b5476a}.badge.guide{background:#4a5d8f}
+.gdocs{margin:8px 0 12px;font-size:14px}.gdocs summary{cursor:pointer;font-weight:600;color:var(--maroon)}.gdocs .gg{margin:6px 0 0 4px;line-height:1.7}.badge.card{background:#b5476a}.badge.guide{background:#4a5d8f}
 .rtitle{font-weight:700;color:var(--maroon-d)}
 .rmeta{font-size:12.5px;color:var(--muted);margin-bottom:4px}
 .snip{white-space:pre-wrap;word-break:break-word}
@@ -127,7 +127,7 @@ details.cd .back table{display:block;overflow-x:auto;max-width:100%}
 <body>
 <header>
   <button id="menu" aria-label="Open filters and lectures" aria-expanded="false"><span></span><span></span><span></span></button>
-  <h1 id="home">DVM Notebook<span style="font-size:.75em;font-weight:400;opacity:.85;margin-left:6px">Library</span></h1>
+  <h1 id="home">DVM Notebook<span style="font-size:.75em;font-weight:400;opacity:.85;margin-left:6px">Cards &amp; Guides</span></h1>
   <div class="hl"><a class="nl" href="index.html">Chapters</a><a class="nl" href="images.html">Image search</a><button class="btn ghost" id="asktoggle">Ask</button></div>
   <div class="searchbox">
     <input id="q" type="search" enterkeyhint="search" placeholder="Search every Anki card and study guide (try: fenestration, DCM, speculum)" autocomplete="off">
@@ -331,7 +331,7 @@ function home(){
   const vis=IDX.filter(m=>m.guide||m.nCards);const pages=vis.filter(m=>m.guide).reduce((a,m)=>a+m.nPages,0),cards=vis.reduce((a,m)=>a+m.nCards,0);
   $("#main").innerHTML=`<div class="card home"><h2>Your notes, in one place</h2>
   <div><span class="stat"><b>${vis.length}</b><br>Anki decks and study guides</span><span class="stat"><b>${pages.toLocaleString()}</b><br>study guide sections</span><span class="stat"><b>${cards.toLocaleString()}</b><br>Anki cards</span></div>
-  <p class="hint">Every Anki card from your decks and your study guides are searchable above. Full study guides in Google Docs: <a href="https://docs.google.com/document/d/112FZH4TuXa-4z2Cv2LAzNytoykb5mZqx_acKPcWWvNg/edit" target="_blank" rel="noopener">SA Dx &amp; Tx</a> and <a href="https://docs.google.com/document/d/1EYLYunyQ7CIKWgFVootUmjDoH2fvvL_PCkiAAWs8_OM/edit" target="_blank" rel="noopener">LA Dx &amp; Tx</a>. Use the filters (the menu button on a phone) to narrow by large or small animal, topic or class, or open a lecture from the list. Click an image to enlarge it.</p></div>`;
+  <p class="hint">Every Anki card and study guide is searchable above.</p><details class="gdocs"><summary>Full study guides in Google Docs</summary><div class="gg"><b>Small animal Dx &amp; Tx</b> <a href="https://docs.google.com/document/d/112FZH4TuXa-4z2Cv2LAzNytoykb5mZqx_acKPcWWvNg/edit" target="_blank" rel="noopener">SA Dx &amp; Tx</a></div><div class="gg"><b>Large animal Dx &amp; Tx</b> <a href="https://docs.google.com/document/d/1EYLYunyQ7CIKWgFVootUmjDoH2fvvL_PCkiAAWs8_OM/edit" target="_blank" rel="noopener">LA Dx &amp; Tx</a></div><div class="gg"><b>Surgery</b> <a href="https://docs.google.com/document/d/1bWZ5jwx-xCjns1uwRFfi5pGc_7_gufqJ7T9Z20JGsBI/edit" target="_blank" rel="noopener">Exam overview outline</a> &middot; <a href="https://docs.google.com/document/d/1-wY5_pChkprhwmcdYqP1TgtG12BIkxUSiIQ0w6G5caM/edit" target="_blank" rel="noopener">Study guide (middle)</a> &middot; <a href="https://docs.google.com/document/d/11AfxLpBtWqu2puTG8nVGjSLIV8xoP53Sb7qql24vqnY/edit" target="_blank" rel="noopener">Study guide (detailed)</a> &middot; <a href="https://docs.google.com/document/d/1d7IHjenSeitPuLYZheuWmVAUDrdqQPh-labJAJWa6_c/edit" target="_blank" rel="noopener">Study guide (detailed, broken up)</a> &middot; <a href="https://docs.google.com/document/d/1CuITYADYd7OzT4mk3YUibJgCGKXEZob8XoHacpyx_pU/edit" target="_blank" rel="noopener">Study guide (original)</a></div><div class="gg"><b>Physiology</b> <a href="https://docs.google.com/document/d/1nIdI14celTOVt5NtjPhlZ2vPGdr-SyD5iqenwLnrIUA/edit" target="_blank" rel="noopener">Exam 3: cardiac and vascular</a> &middot; <a href="https://docs.google.com/document/d/1RYeRt4ErIsW-KJ3UNZPNur-n-MB62wnmfb4MwBabVtE/edit" target="_blank" rel="noopener">Exam 3 guide</a> &middot; <a href="https://docs.google.com/document/d/1NCs2NeSS5Q89vNf2QNBh3XiR2jRSIgBgkRNnPvXzn_8/edit" target="_blank" rel="noopener">Endocrinology &amp; metabolism</a></div><div class="gg"><b>Professional &amp; clinical skills</b> <a href="https://docs.google.com/document/d/1abhPUxGvC12ltpiwZfnDKJZQFEgMj8N8clxCmrzzj1k/edit" target="_blank" rel="noopener">PCS V written exam 1</a> &middot; <a href="https://docs.google.com/document/d/1fwyZFCM4lX-JPDqMk2h9B1rbI0dDfnbegf8A2P0AzEQ/edit" target="_blank" rel="noopener">OSCE II prep: clinical skills</a></div></details><p class="hint">Use the filters (the menu button on a phone) to narrow by large or small animal, topic or class, or open a lecture from the list. Click an image to enlarge it.</p></div>`;
   $("#main").insertAdjacentHTML("afterbegin",'<div class="card" style="display:flex;gap:8px;flex-wrap:wrap"><input id="hq" style="flex:1;min-width:200px;padding:10px 12px;border-radius:8px;border:2px solid var(--pink);font:inherit" placeholder="Ask a question, for example: what are the complications of equine castration?"><button class="btn dark" id="hgo">Ask</button></div>');
   if(matchMedia("(max-width:600px)").matches)$("#hq").placeholder="Ask a question";const go=()=>{const v=$("#hq").value.trim();askPage(v)};$("#hgo").addEventListener("click",go);$("#hq").addEventListener("keydown",e=>{if(e.key==="Enter")go()});
 }
