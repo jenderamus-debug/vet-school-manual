@@ -43,7 +43,10 @@ main{flex:1;min-width:0}
 .askbox{background:var(--panel);border:2px solid var(--pink);border-radius:12px;padding:14px;margin-bottom:14px}
 .askbox textarea{width:100%;min-height:64px;padding:10px;border-radius:8px;border:1px solid var(--pink);font:inherit;resize:vertical;background:#fff;color:var(--ink)}
 .askrow{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
-.answer{white-space:pre-wrap;margin-top:12px;background:#fff;border-left:5px solid var(--maroon);padding:10px 14px;border-radius:6px}
+.answer{margin-top:12px;background:#fff;border-left:5px solid var(--maroon);padding:10px 14px;border-radius:6px}
+@media(pointer:coarse){.kb{display:none}}
+.answer p{margin:0 0 8px}.answer ul{margin:6px 0 8px 18px;padding:0}.answer li{margin:4px 0}
+@media(max-width:700px){#askq+.hint,#askl+.hint{display:block;margin-top:6px}}
 .srcs{margin-top:10px;display:flex;flex-direction:column;gap:6px}
 .src{font-size:13px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
 .src:hover{border-color:var(--maroon)}
@@ -327,11 +330,12 @@ function home(){
   const vis=IDX.filter(m=>m.guide||m.nCards);const pages=vis.filter(m=>m.guide).reduce((a,m)=>a+m.nPages,0),cards=vis.reduce((a,m)=>a+m.nCards,0);
   $("#main").innerHTML=`<div class="card home"><h2>Your notes, in one place</h2>
   <div><span class="stat"><b>${vis.length}</b><br>Anki decks and study guides</span><span class="stat"><b>${pages.toLocaleString()}</b><br>study guide sections</span><span class="stat"><b>${cards.toLocaleString()}</b><br>Anki cards</span></div>
-  <p class="hint">Every Anki card from your decks and your study guides are searchable above. Full study guides in Google Docs: <a href="https://docs.google.com/document/d/112FZH4TuXa-4z2Cv2LAzNytoykb5mZqx_acKPcWWvNg/edit" target="_blank" rel="noopener">SA Dx &amp; Tx</a> and <a href="https://docs.google.com/document/d/1EYLYunyQ7CIKWgFVootUmjDoH2fvvL_PCkiAAWs8_OM/edit" target="_blank" rel="noopener">LA Dx &amp; Tx</a>. Use the filters on the left to narrow by large or small animal, topic or class, or open a lecture from the list. Click an image to enlarge it.</p></div>`;
+  <p class="hint">Every Anki card from your decks and your study guides are searchable above. Full study guides in Google Docs: <a href="https://docs.google.com/document/d/112FZH4TuXa-4z2Cv2LAzNytoykb5mZqx_acKPcWWvNg/edit" target="_blank" rel="noopener">SA Dx &amp; Tx</a> and <a href="https://docs.google.com/document/d/1EYLYunyQ7CIKWgFVootUmjDoH2fvvL_PCkiAAWs8_OM/edit" target="_blank" rel="noopener">LA Dx &amp; Tx</a>. Use the filters (the menu button on a phone) to narrow by large or small animal, topic or class, or open a lecture from the list. Click an image to enlarge it.</p></div>`;
   $("#main").insertAdjacentHTML("afterbegin",'<div class="card" style="display:flex;gap:8px;flex-wrap:wrap"><input id="hq" style="flex:1;min-width:200px;padding:10px 12px;border-radius:8px;border:2px solid var(--pink);font:inherit" placeholder="Ask a question, for example: what are the complications of equine castration?"><button class="btn dark" id="hgo">Ask</button></div>');
-  const go=()=>{const v=$("#hq").value.trim();askPage(v)};$("#hgo").addEventListener("click",go);$("#hq").addEventListener("keydown",e=>{if(e.key==="Enter")go()});
+  if(matchMedia("(max-width:600px)").matches)$("#hq").placeholder="Ask a question";const go=()=>{const v=$("#hq").value.trim();askPage(v)};$("#hgo").addEventListener("click",go);$("#hq").addEventListener("keydown",e=>{if(e.key==="Enter")go()});
 }
 let lastResults=null;
+function fmtAns(t){const L=esc(t).split(/\n+/).map(s=>s.trim()).filter(Boolean);let h="",ul=false;L.forEach(s=>{const m=s.match(/^(?:[*\-\u2022]|\d+[.)])\s+(.*)$/);if(m){if(!ul){h+="<ul>";ul=true}h+="<li>"+m[1]+"</li>"}else{if(ul){h+="</ul>";ul=false}h+="<p>"+s+"</p>"}});if(ul)h+="</ul>";return h}
 async function doSearch(){
   const q=$("#q").value.trim();if(!q){home();return}
   curLect=null;location.hash="";side();
@@ -366,7 +370,7 @@ async function openLect(i,target,tab){
   const hasP=d.pages.length>0,hasC=d.cards.length>0;
   let mode=tab||(m.guide?"pages":"cards");
   const nm=m.guide?"Study guide":"Slides and notes";
-  $("#main").innerHTML=`<div class="card lh"><h2>${esc(m.title)}</h2><div class="tagrow"><span class="tag">${esc(m.class)}</span><span class="tag">${esc(m.species)}</span>${m.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+  $("#main").innerHTML=`<div class="card lh"><h2>${esc(m.title)}</h2><div class="tagrow">${[...new Set([m.class,m.species,...m.tags].filter(Boolean))].map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
    <div class="tabs">${hasP&&m.guide?`<button data-t="pages" class="${mode==="pages"?"on":""}">${nm} (${d.pages.length})</button>`:""}${hasC?`<button data-t="cards" class="${mode==="cards"?"on":""}">Anki cards (${d.cards.length})</button>`:""}<button data-t="find" class="">Search only this lecture</button></div></div><div id="body"></div>`;
   $(".tabs").addEventListener("click",e=>{
     const b=e.target.closest("button");if(!b)return;
@@ -420,7 +424,7 @@ function renderBody(d,mode,target){
 /* ---------- ask ---------- */
 function askPage(q0){
   curLect=null;location.hash="";side();
-  $("#main").innerHTML=`<div class="askbox"><div class="glabel" style="margin-bottom:6px;font-size:17px">Ask your notes</div><textarea id="aq" placeholder="Ask a question in plain language, for example: what are the complications of equine castration and how are they managed?">${esc(q0||"")}</textarea><div class="askrow"><button class="btn dark" id="ago">Ask</button><span class="hint">Answers come only from the notes, decks and study guides in this library. Filters on the left apply. Ctrl or Cmd + Enter also sends.</span></div><div id="aout"></div></div>`;
+  $("#main").innerHTML=`<div class="askbox"><div class="glabel" style="margin-bottom:6px;font-size:17px">Ask your notes</div><textarea id="aq" placeholder="Ask a question in plain language, for example: what are the complications of equine castration and how are they managed?">${esc(q0||"")}</textarea><div class="askrow"><button class="btn dark" id="ago">Ask</button><span class="hint">Answers come only from the notes, decks and study guides in this library. Filters on the left apply.<span class="kb"> Ctrl or Cmd + Enter also sends.</span></span></div><div id="aout"></div></div>`;
   $("#ago").addEventListener("click",ask);
   $("#aq").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))ask()});
   window.scrollTo(0,0);
@@ -445,7 +449,7 @@ async function ask(){
   try{
     const j=await post({mode:"answer",question:q,excerpts:ex});
     out.innerHTML='<div class="answer"></div><div class="srcs"></div>';
-    const al=out.querySelector(".answer");al.innerHTML=esc(j.answer).replace(/\[(\d{1,2})\]/g,(m,n)=>top[+n-1]!==undefined?'<b class="cite" data-n="'+n+'" style="color:var(--maroon);cursor:pointer">['+n+']</b>':m);
+    const al=out.querySelector(".answer");al.innerHTML=fmtAns(j.answer).replace(/\[(\d{1,2})\]/g,(m,n)=>top[+n-1]!==undefined?'<b class="cite" data-n="'+n+'" style="color:var(--maroon);cursor:pointer">['+n+']</b>':m);
     const sr=out.querySelector(".srcs");
     top.forEach((i,k)=>{
       const c=CH[i],m=IDX[c[0]];const el=document.createElement("div");el.className="src";
@@ -461,6 +465,7 @@ async function ask(){
 
 /* ---------- boot ---------- */
 $("#go").addEventListener("click",doSearch);
+if(matchMedia("(max-width:600px)").matches){$("#q").placeholder="Search cards and guides"}
 $("#q").addEventListener("keydown",e=>{if(e.key==="Enter")doSearch()});
 $("#home").addEventListener("click",()=>{$("#q").value="";home()});
 $("#asktoggle").addEventListener("click",()=>askPage(""));

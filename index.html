@@ -68,7 +68,10 @@ mark{background:#ecc6d0;border-radius:3px;padding:0 2px}
 .res .m{font-size:12.5px;color:var(--muted);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 .askbox{background:var(--panel);border:2px solid var(--pink);border-radius:12px;padding:14px;margin-bottom:14px;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 .askbox textarea{width:100%;min-height:62px;padding:10px;border-radius:8px;border:1px solid var(--pink);font:inherit;background:#fff}
-.answer{white-space:pre-wrap;margin-top:12px;background:#fff;border-left:5px solid var(--maroon);padding:10px 14px;border-radius:6px;font-family:Georgia,serif}
+.answer{margin-top:12px;background:#fff;border-left:5px solid var(--maroon);padding:10px 14px;border-radius:6px;font-family:Georgia,serif}
+@media(pointer:coarse){.kb{display:none}}
+.answer p{margin:0 0 8px}.answer ul{margin:6px 0 8px 18px;padding:0}.answer li{margin:4px 0}
+@media(max-width:700px){#askq+.hint,#askl+.hint{display:block;margin-top:6px}}
 .cc{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px}
 .hint{color:var(--muted);font-size:13.5px;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 .zoom{position:fixed;inset:0;background:rgba(40,10,22,.88);z-index:50;display:flex;align-items:center;justify-content:center;cursor:zoom-out}
@@ -245,7 +248,7 @@ function home(){
     h+="</div>";
   });
   $("#main").innerHTML=h;window.scrollTo(0,0);
-  const go=()=>{const v=$("#hq").value.trim();if(v)location.hash="#/ask/"+encodeURIComponent(v)};$("#hgo").onclick=go;$("#hq").addEventListener("keydown",e=>{if(e.key==="Enter")go()});
+  if(matchMedia("(max-width:600px)").matches)$("#hq").placeholder="Ask a question";const go=()=>{const v=$("#hq").value.trim();if(v)location.hash="#/ask/"+encodeURIComponent(v)};$("#hgo").onclick=go;$("#hq").addEventListener("keydown",e=>{if(e.key==="Enter")go()});
 }
 function entry(id,secId){
   const e=byId[id];if(!e)return home();
@@ -261,12 +264,13 @@ function entry(id,secId){
   $("#main").innerHTML=h;watchFigs();
   if(secId){const el=document.getElementById(secId);if(el)setTimeout(()=>el.scrollIntoView(),50)}else window.scrollTo(0,0);
 }
+function fmtAns(t){const L=esc(t).split(/\n+/).map(s=>s.trim()).filter(Boolean);let h="",ul=false;L.forEach(s=>{const m=s.match(/^(?:[*\-\u2022]|\d+[.)])\s+(.*)$/);if(m){if(!ul){h+="<ul>";ul=true}h+="<li>"+m[1]+"</li>"}else{if(ul){h+="</ul>";ul=false}h+="<p>"+s+"</p>"}});if(ul)h+="</ul>";return h}
 async function results(q){
   toc(null);
   $("#main").innerHTML='<div class="box">Searching...</div>';
   const r=await smartSearch(q);
   const qt=[...new Set(toks(q).map(stem))],rs=r.docs.slice(0,25);
-  let h='<div class="box"><b>'+rs.length+' results for "'+esc(q)+'"</b>'+(species?' <span class="hint">(species: '+species+')</span>':"")+'<div style="margin-top:8px"><a class="btn dark" style="text-decoration:none;display:inline-block" href="#/ask/'+encodeURIComponent(q)+'">Ask this as a question</a> <span class="hint">Written answer from your notes</span></div></div><div style="height:12px"></div>';
+  let h='<div class="box"><b>'+rs.length+' results for "'+esc(q)+'"</b>'+(species?' <span class="hint">(species: '+species+')</span>':"")+'<div style="margin-top:8px"><a id="askl" class="btn dark" style="text-decoration:none;display:inline-block" href="#/ask/'+encodeURIComponent(q)+'">Ask this as a question</a> <span class="hint">Written answer from your notes</span></div></div><div style="height:12px"></div>';
   if(!rs.length)h+='<div class="box">Nothing here matches that. The Source library searches every lecture.</div>';
   rs.forEach(d=>{const e=E[d.ei];h+='<a class="res" href="#/'+e.id+'/'+d.s.id+'"><b>'+esc(d.s.h)+'</b><div class="m">'+esc(e.title)+'</div><div>'+snippet(d.s.text,r.terms.filter(t=>t.length>2))+"</div></a>"});
   $("#main").innerHTML=h;window.scrollTo(0,0);
@@ -281,7 +285,7 @@ function route(){
 /* ask */
 function askPage(q0){
   toc(null);
-  $("#main").innerHTML='<div class="askbox"><div style="font-weight:700;color:var(--maroon);font-size:18px;margin-bottom:6px">Ask</div><textarea id="aq" placeholder="Ask in plain language, for example: how do I stage a dog with MMVD and when do I start pimobendan?">'+esc(q0||"")+'</textarea><div style="margin-top:8px"><button class="btn dark" id="ago">Ask</button> <span class="hint">Answers use only the text in this notebook. Ctrl or Cmd + Enter also sends.</span></div><div id="aout"></div></div>';
+  $("#main").innerHTML='<div class="askbox"><div style="font-weight:700;color:var(--maroon);font-size:18px;margin-bottom:6px">Ask</div><textarea id="aq" placeholder="Ask in plain language, for example: how do I stage a dog with MMVD and when do I start pimobendan?">'+esc(q0||"")+'</textarea><div style="margin-top:8px"><button class="btn dark" id="ago">Ask</button> <span class="hint">Answers use only the text in this notebook.<span class="kb"> Ctrl or Cmd + Enter also sends.</span></span></div><div id="aout"></div></div>';
   $("#ago").onclick=ask;$("#aq").addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter")ask()});
   window.scrollTo(0,0);
   if(q0)ask();else $("#aq").focus();
@@ -302,13 +306,14 @@ async function ask(){
   out.innerHTML='<div class="answer">Writing the answer...</div>';
   try{
     const j=await post({mode:"answer",question:q,excerpts:rs.map(d=>({title:E[d.ei].title+": "+d.s.h,text:d.s.text}))});
-    const ans=esc(j.answer).replace(/\[(\d{1,2})\]/g,(m,n)=>{const d=rs[+n-1];return d?'<a href="#/'+E[d.ei].id+'/'+d.s.id+'">['+n+']</a>':m});
+    const ans=fmtAns(j.answer).replace(/\[(\d{1,2})\]/g,(m,n)=>{const d=rs[+n-1];return d?'<a href="#/'+E[d.ei].id+'/'+d.s.id+'">['+n+']</a>':m});
     out.innerHTML='<div class="answer">'+ans+'</div><div class="hint" style="margin:12px 0 6px">Sources used</div>';
     rs.forEach((d,i)=>{const e=E[d.ei];out.insertAdjacentHTML("beforeend",'<a class="res" style="padding:6px 10px;margin-bottom:6px" href="#/'+e.id+'/'+d.s.id+'"><b>['+(i+1)+']</b> '+esc(e.title.replace(/:.*$/,""))+' <span class="hint">'+esc(d.s.h)+"</span></a>")});
   }catch(e){out.innerHTML='<div class="answer"></div>';out.firstChild.textContent=e.status===429?"Too many questions at once. Wait a moment and try again.":e.status===404?"Ask is not switched on for this site yet. Search still works.":"The answer service did not respond. Try again in a moment."}
 }
 $("#go").onclick=()=>{const q=$("#q").value.trim();if(q)location.hash="#/search/"+encodeURIComponent(q)};
 $("#q").addEventListener("keydown",e=>{if(e.key==="Enter")$("#go").click()});
+if(matchMedia("(max-width:600px)").matches){const a=$("#q");if(a)a.placeholder="Search chapters"}
 $("#home").onclick=()=>{location.hash="#/"};
 $("#asktoggle").onclick=()=>{location.hash="#/ask"};
 const navSet=o=>{document.body.classList.toggle("nav-open",o);$("#menu").setAttribute("aria-expanded",o)};

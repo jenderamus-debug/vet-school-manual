@@ -24,6 +24,8 @@ main{max-width:1250px;margin:0 auto;padding:14px 14px 60px}
 select{padding:10px;border-radius:8px;border:2px solid var(--pink);background:#fff;font:inherit;max-width:100%}
 .hint{color:var(--muted);font-size:13.5px}
 #drop{border:3px dashed var(--pink);border-radius:12px;padding:16px;text-align:center;background:var(--panel);margin-top:12px}
+@media(pointer:coarse){.dp{display:none}#pick::first-letter{text-transform:uppercase}}
+@media(max-width:700px){#drop{padding:10px}#drop>.hint{display:none}.dt{display:none}}
 #drop.over{background:var(--pink-l);border-color:var(--maroon)}
 #drop img{max-width:220px;max-height:150px;border-radius:8px;border:1px solid var(--line);vertical-align:middle;margin-right:10px;background:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
@@ -54,7 +56,7 @@ mark{background:#ecc6d0;color:inherit;border-radius:3px;padding:0 2px}
 <div class="row"><input id="q" type="search" enterkeyhint="search" placeholder="Topic or words in the image (try: lymphoma, trichuris, PDA radiograph, epistaxis)" autocomplete="off"><button class="btn dark" id="go">Search</button></div>
 <div class="row" style="margin-top:8px"><select id="cls"><option value="">All classes</option></select><label class="hint"><input type="checkbox" id="photos"> photos and diagrams only (hide text slides)</label></div>
 <input type="file" id="file" accept="image/*" hidden>
-<div id="drop"><div id="dtext">Drop, paste or <button class="btn line" id="pick">choose a picture</button> to find it in the library</div>
+<div id="drop"><div id="dtext"><span class="dp">Drop, paste or </span><button class="btn line" id="pick">choose a picture</button><span class="dt"> to find it in the library</span></div>
 <div class="hint" style="margin-top:4px">Matches are by overall look. For a cropped screenshot, use "Read the text" and it searches the words in your picture.</div></div>
 <div id="status" class="hint" style="margin-top:8px"></div>
 </div>
