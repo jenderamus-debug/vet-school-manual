@@ -151,7 +151,11 @@ function buildIndex(){
   AVG=DOCS.reduce((a,d)=>a+d.len,0)/DOCS.length;
 }
 const SPW=new Set("dog dogs canin canine cat cats feline horse horses equine mare cow cows cattle bovine calf calves pig pigs swine porcine sheep goat goats camelid camelids llama alpaca bird birds rabbit ferret".split(" ").map(w=>w.length>4?w.replace(/(ing|ed|es|s)$/,""):w));
+const QSPW={puppy:"Dog",puppies:"Dog",pup:"Dog",pups:"Dog",dog:"Dog",dogs:"Dog",canine:"Dog",kitten:"Cat",kittens:"Cat",cat:"Cat",cats:"Cat",feline:"Cat",foal:"Horse",foals:"Horse",horse:"Horse",horses:"Horse",mare:"Horse",mares:"Horse",equine:"Horse",calf:"Cow",calves:"Cow",cow:"Cow",cows:"Cow",cattle:"Cow",heifer:"Cow",bovine:"Cow",pig:"Swine",pigs:"Swine",piglet:"Swine",piglets:"Swine",swine:"Swine",sheep:"Sheep",lamb:"Sheep",lambs:"Sheep",goat:"Goat",goats:"Goat",llama:"Camelid",alpaca:"Camelid",camelid:"Camelid"};
+function qSpecies(q){const o=new Set();(q.toLowerCase().match(/[a-z]+/g)||[]).forEach(w=>{if(QSPW[w])o.add(QSPW[w])});return o}
+function spFactor(ei,qs){if(!qs.size)return 1;const sp=E[ei].spn;if(!sp.size||sp.has("*"))return 1;for(const s of qs)if(sp.has(s))return 1.3;return .55}
 function search(q,ex){
+  const qs=qSpecies(q);
   const base=[...new Set(toks(q).map(stem))];if(!base.length&&!(ex&&ex.size))return[];
   const terms=base.map(w=>[w,SPW.has(w)?.35:1]);
   if(ex)ex.forEach((w,t)=>{const st=stem(t);if(!base.includes(st)&&!terms.some(x=>x[0]===st))terms.push([st,w])});
@@ -165,7 +169,7 @@ function search(q,ex){
     live.forEach(([w,wt])=>{const f=d.tf[w]||0;if(!f)return;cov+=wt;
       const idf=Math.log(1+(N-(DF[w]||0)+.5)/((DF[w]||0)+.5));
       sc+=wt*(idf*(f*2.2)/(f+1.2*(.25+.75*d.len/AVG))+(d.hd.has(w)?idf*1.5:0))});
-    if(sc>0)out.push([d,sc*(.35+.65*cov/tot)]);
+    if(sc>0)out.push([d,sc*(.35+.65*cov/tot)*spFactor(d.ei,qs)]);
   });
   return out.sort((a,b)=>b[1]-a[1]);
 }
@@ -293,7 +297,7 @@ async function ask(){
   const out=$("#aout");out.innerHTML='<div class="answer">Looking through the manual...</div>';
   let terms=null;
   try{terms=(await post({mode:"expand",question:q})).terms}catch(e){if(e.status===404||e.status===405){out.innerHTML='<div class="answer">Ask is not switched on for this site yet. Search still works.</div>';return}}
-  const r=await smartSearch(q,terms?Sem.tok(terms):null),rs=r.docs.slice(0,8);
+  const r=await smartSearch(q,terms?Sem.tok(terms):null),rs=r.docs.slice(0,10);
   if(!rs.length){out.innerHTML='<div class="answer">The manual does not cover that yet.</div>';return}
   out.innerHTML='<div class="answer">Writing the answer...</div>';
   try{
