@@ -1,4 +1,4 @@
-// Vet School Manual: static assets plus /api/ask (question rewriting and answers from retrieved excerpts).
+// DVM Notebook: static assets plus /api/ask (question rewriting and answers from retrieved excerpts).
 // Backend order: Anthropic API if ANTHROPIC_API_KEY is set, otherwise Cloudflare Workers AI (binding "AI").
 const HITS=new Map();
 function limited(ip){

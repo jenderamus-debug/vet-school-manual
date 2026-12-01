@@ -1,4 +1,4 @@
-# Vet School Manual
+# DVM Notebook
 
 Static site plus one small Worker (`worker.js`) for the Ask box.
 

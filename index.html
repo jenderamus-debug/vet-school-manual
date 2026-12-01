@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vet School Manual</title>
+<title>Manual - DVM Notebook</title>
 <style>
 :root{--bg:#f2e7e9;--panel:#faf4f5;--card:#fff;--maroon:#6b1530;--maroon-d:#470c1e;--pink:#b5697d;--pink-l:#e7d0d6;--ink:#2b1520;--muted:#6e5058;--line:#dcc4ca}
 *{box-sizing:border-box}
@@ -120,7 +120,7 @@ td figure{margin:6px 0}td figure img{max-height:260px}
 <body>
 <header>
 <button id="menu" aria-label="Open chapters" aria-expanded="false"><span></span><span></span><span></span></button>
-<h1 id="home">Vet School Manual</h1>
+<h1 id="home">DVM Notebook<span style="font-size:.75em;font-weight:400;opacity:.85;margin-left:6px">Manual</span></h1>
 <div class="hl"><button class="btn ghost" id="asktoggle">Ask</button><a class="lk" href="library.html">Library</a></div>
 <div class="sb"><input id="q" type="search" enterkeyhint="search" placeholder="Search the manual (try: murmur grade, pimobendan, tamponade)"><button class="btn" id="go">Search</button></div>
 </header>
@@ -237,7 +237,7 @@ function toc(cur){
 }
 function home(){
   toc(null);
-  let h='<div class="box"><h1 style="margin:0 0 6px;color:var(--maroon-d)">Vet School Manual</h1><p class="hint" style="margin-top:0">Everything from the lectures and guides, rewritten into one reference organized by body system. Every statement comes from your notes. Pick a chapter, filter by species, or search.</p><div style="display:flex;gap:8px;margin-top:10px"><input id="hq" style="flex:1;min-width:0;padding:10px 12px;border-radius:8px;border:2px solid var(--pink);font:inherit;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif" placeholder="Ask a question, for example: when do I start pimobendan?"><button class="btn dark" id="hgo">Ask</button></div></div><div style="height:14px"></div>';
+  let h='<div class="box"><h1 style="margin:0 0 6px;color:var(--maroon-d)">DVM Notebook: Manual</h1><p class="hint" style="margin-top:0">Everything from the lectures and guides, rewritten into one reference organized by body system. Every statement comes from your notes. Pick a chapter, filter by species, or search.</p><div style="display:flex;gap:8px;margin-top:10px"><input id="hq" style="flex:1;min-width:0;padding:10px 12px;border-radius:8px;border:2px solid var(--pink);font:inherit;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif" placeholder="Ask a question, for example: when do I start pimobendan?"><button class="btn dark" id="hgo">Ask</button></div></div><div style="height:14px"></div>';
   M.chapters.forEach(c=>{
     const es=c.entries.filter(e=>filterSp(E.indexOf(e)));
     h+='<div class="cc"><h2 style="margin:0 0 4px;color:var(--maroon)">'+esc(c.title)+'</h2><div class="hint" style="margin-bottom:8px">'+es.length+' entries.</div>';
