@@ -108,7 +108,8 @@ details.cd .back table{display:block;overflow-x:auto;max-width:100%}
  aside{position:fixed;left:0;top:0;bottom:0;align-self:auto;height:100vh;height:100dvh;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;width:88vw;max-width:360px;max-height:none;z-index:60;border-radius:0 14px 14px 0;transform:translateX(-105%);transition:transform .22s ease;box-shadow:4px 0 24px rgba(0,0,0,.25);padding:14px 12px 40px}
  body.nav-open aside{transform:none}
  body.nav-open #ov{display:block}
- body.nav-open{overflow:hidden}
+ body.nav-open{overflow:hidden;position:fixed;left:0;right:0;width:100%}
+ aside{overflow-y:scroll;touch-action:pan-y}
  .chip{padding:6px 12px;font-size:14px}
  .lecl li{padding:10px 8px;font-size:14.5px}
  .card{padding:12px 13px}
@@ -314,7 +315,7 @@ function side(){
   h+="</ul>";
   $("#side").innerHTML=h;
 }
-const navSet=o=>{document.body.classList.toggle("nav-open",o);$("#menu").setAttribute("aria-expanded",o)};
+let lockY=0;const navSet=o=>{const b=document.body,was=b.classList.contains("nav-open");if(o&&!was){lockY=window.scrollY;b.style.top=-lockY+"px";b.classList.add("nav-open")}else if(!o&&was){b.classList.remove("nav-open");b.style.top="";window.scrollTo({top:lockY,behavior:"instant"})}$("#menu").setAttribute("aria-expanded",o)};
 $("#menu").addEventListener("click",()=>navSet(!document.body.classList.contains("nav-open")));
 $("#ov").addEventListener("click",()=>navSet(false));
 $("#side").addEventListener("click",e=>{

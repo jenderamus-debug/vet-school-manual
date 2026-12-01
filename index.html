@@ -98,7 +98,8 @@ td figure{margin:6px 0}td figure img{max-height:260px}
  nav.toc{position:fixed;left:0;top:0;bottom:0;align-self:auto;height:100vh;height:100dvh;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;width:88vw;max-width:350px;max-height:none;border-radius:0 14px 14px 0;z-index:60;transform:translateX(-105%);transition:transform .22s ease;box-shadow:4px 0 24px rgba(0,0,0,.25);padding:14px 12px 40px;font-size:15px}
  body.nav-open nav.toc{transform:none}
  body.nav-open #ov{display:block}
- body.nav-open{overflow:hidden}
+ body.nav-open{overflow:hidden;position:fixed;left:0;right:0;width:100%}
+ nav.toc{overflow-y:scroll;touch-action:pan-y}
  .el a{padding:10px 10px}
  details.chd>summary{padding:10px 8px}
  .chip{padding:6px 13px;font-size:14px}
@@ -316,7 +317,7 @@ $("#q").addEventListener("keydown",e=>{if(e.key==="Enter")$("#go").click()});
 if(matchMedia("(max-width:600px)").matches){const a=$("#q");if(a)a.placeholder="Search chapters"}
 $("#home").onclick=()=>{location.hash="#/"};
 $("#asktoggle").onclick=()=>{location.hash="#/ask"};
-const navSet=o=>{document.body.classList.toggle("nav-open",o);$("#menu").setAttribute("aria-expanded",o)};
+let lockY=0;const navSet=o=>{const b=document.body,was=b.classList.contains("nav-open");if(o&&!was){lockY=window.scrollY;b.style.top=-lockY+"px";b.classList.add("nav-open")}else if(!o&&was){b.classList.remove("nav-open");b.style.top="";window.scrollTo({top:lockY,behavior:"instant"})}$("#menu").setAttribute("aria-expanded",o)};
 $("#menu").onclick=()=>navSet(!document.body.classList.contains("nav-open"));
 $("#ov").onclick=()=>navSet(false);
 $("#toc").addEventListener("click",e=>{if(e.target.closest(".el a"))navSet(false)});
