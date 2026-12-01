@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image search - Vet School Notes Library</title>
+<style>
+:root{--bg:#f2e7e9;--panel:#faf4f5;--maroon:#6b1530;--maroon-d:#470c1e;--pink:#b5697d;--pink-l:#e7d0d6;--ink:#2b1520;--muted:#6e5058;--line:#dcc4ca}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:15.5px;line-height:1.5}
+a{color:var(--maroon)}button{font:inherit;cursor:pointer}
+header{background:var(--maroon);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;position:sticky;top:0;z-index:20}
+header h1{font-size:18px;margin:0;font-weight:700}
+.nl{color:#fff;font-weight:700;font-size:14px;border:2px solid var(--pink);border-radius:8px;padding:6px 11px;text-decoration:none;white-space:nowrap}
+.hl{display:flex;gap:10px;margin-left:auto}
+.btn{background:var(--pink);color:var(--maroon-d);border:0;border-radius:8px;padding:9px 14px;font-weight:600}
+.btn:hover{background:var(--pink-l)}.btn.dark{background:var(--maroon-d);color:#fff}
+.btn.line{background:#fff;border:2px solid var(--maroon);color:var(--maroon)}
+main{max-width:1250px;margin:0 auto;padding:14px 14px 60px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row input[type=search]{flex:1;min-width:200px;padding:11px 13px;border-radius:8px;border:2px solid var(--pink);font-size:16px;font-family:inherit}
+select{padding:10px;border-radius:8px;border:2px solid var(--pink);background:#fff;font:inherit;max-width:100%}
+.hint{color:var(--muted);font-size:13.5px}
+#drop{border:3px dashed var(--pink);border-radius:12px;padding:16px;text-align:center;background:var(--panel);margin-top:12px}
+#drop.over{background:var(--pink-l);border-color:var(--maroon)}
+#drop img{max-width:220px;max-height:150px;border-radius:8px;border:1px solid var(--line);vertical-align:middle;margin-right:10px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer}
+.tile:hover{border-color:var(--maroon)}
+.tile .im{height:150px;background:var(--panel);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px}
+.tile .im img{max-width:100%;max-height:100%;object-fit:contain}
+.tile .tx{padding:8px 10px 10px;font-size:13px}
+.tile b{display:block;color:var(--maroon-d);font-size:13.5px;line-height:1.3;margin-bottom:2px}
+.tile .dk{color:var(--muted);font-size:12px}
+.tile .oc{margin-top:4px;color:#444;font-size:12px;max-height:3.9em;overflow:hidden}
+.dist{display:inline-block;background:var(--maroon);color:#fff;border-radius:5px;font-size:11px;padding:0 6px;margin-bottom:3px;font-weight:700}
+mark{background:#ecc6d0;color:inherit;border-radius:3px;padding:0 2px}
+#lb{position:fixed;inset:0;background:rgba(40,10,22,.9);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:50;padding:12px;gap:10px}
+#lb img{max-width:96vw;max-height:70vh;background:#fff;border-radius:8px}
+#lb .cap{color:#fff;max-width:900px;text-align:center;font-size:14px}
+#lb .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+@media(max-width:700px){header h1{font-size:16px}.nl{padding:5px 9px;font-size:13px}.grid{grid-template-columns:repeat(2,1fr);gap:8px}.tile .im{height:110px}main{padding:10px 10px 50px}.panel{padding:12px}#drop img{max-width:100%;display:block;margin:0 auto 8px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Image search</h1>
+<div class="hl"><a class="nl" href="library.html">Library</a><a class="nl" href="index.html">Manual</a></div>
+</header>
+<main>
+<div class="panel">
+<div class="row"><input id="q" type="search" enterkeyhint="search" placeholder="Words in or about the image (try: trichuris, PDA radiograph, epistaxis, Jackson-Pratt)" autocomplete="off"><button class="btn dark" id="go">Search</button></div>
+<div class="row" style="margin-top:8px"><select id="cls"><option value="">All classes</option></select><label class="hint"><input type="checkbox" id="ocronly"> only images with readable text</label></div>
+<input type="file" id="file" accept="image/*" hidden>
+<div id="drop"><div id="dtext">Drop, paste or <button class="btn line" id="pick">choose a picture</button> to find it in the library</div>
+<div class="hint" style="margin-top:4px">Matches are by overall look. For a cropped screenshot, use "Read the text" and it searches the words in your picture.</div></div>
+<div id="status" class="hint" style="margin-top:8px"></div>
+</div>
+<div id="res" class="grid"></div>
+<div style="text-align:center;margin-top:14px"><button class="btn dark" id="more" style="display:none">Show more</button></div>
+</main>
+<div id="lb"><img alt=""><div class="cap"></div><div class="acts"><a class="btn" id="open" href="#">Open the card in the library</a><button class="btn line" id="close">Close</button></div></div>
+<script src="sem.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let IDX=[],ROWS=[],hits=[],shown=0,PER=60,curQ=[],io=null,lastMode="";
+const STOP=new Set("a an and are as at be by for from in is it of on or that the to with this".split(" "));
+const tok=s=>(s.toLowerCase().match(/[a-z0-9]+/g)||[]).filter(w=>!STOP.has(w));
+const _PK={},_CK={},_UR={};
+const _pk=id=>_PK[id]||(_PK[id]=fetch("img/"+id+".pk.json").then(r=>r.json()));
+const _chunk=(id,k)=>{const key=id+"."+k;return _CK[key]||(_CK[key]=fetch("img/"+id+"."+k+".bin").then(r=>r.arrayBuffer()))};
+async function imgUrl(id,n){
+  const key=id+"/"+n;if(_UR[key])return _UR[key];
+  const p=(await _pk(id))[n];if(!p)throw new Error("missing");
+  const b=await _chunk(id,p[0]);
+  return _UR[key]=URL.createObjectURL(new Blob([b.slice(p[1],p[1]+p[2])],{type:"image/jpeg"}));
+}
+function hl(t,qt){
+  t=esc(t);if(!qt.length)return t;
+  const rx=new RegExp("\\b("+qt.map(w=>w.replace(/[^a-z0-9]/g,"")).filter(Boolean).join("|")+")[a-z0-9]*","gi");
+  return t.replace(rx,m=>"<mark>"+m+"</mark>");
+}
+/* ---------- text search ---------- */
+async function textSearch(q,rank){
+  let ex=new Map();try{await Sem.load();ex=Sem.expand(q)}catch(e){}
+  const qt=tok(q);if(!qt.length)return{hits:[],qt:[]};
+  const cls=$("#cls").value,only=$("#ocronly").checked;
+  const groups=qt.map(w=>[[w,1]]);
+  ex.forEach((wt,t)=>groups.push([[t,wt]]));
+  const out=[];
+  ROWS.forEach((r,i)=>{
+    const m=IDX[r[0]];if(cls&&m.class!==cls)return;if(only&&!r[5])return;
+    const cap=r[4].toLowerCase(),oc=r[5].toLowerCase(),ti=m.title.toLowerCase();
+    let sc=0,matched=0,need=qt.length;
+    groups.forEach((g,gi)=>{
+      const [w,wt]=g[0];let s=0;
+      const rx=new RegExp("\\b"+w.replace(/[^a-z0-9]/g,""));
+      if(rx.test(cap))s+=2.2;if(rx.test(oc))s+=1.6;if(rx.test(ti))s+=1;
+      if(s){sc+=s*wt;if(gi<qt.length)matched++}
+    });
+    if(matched===0&&sc===0)return;
+    if(matched<need&&qt.length>1&&matched===0)return;
+    sc*=.4+.6*matched/need;
+    out.push([i,sc]);
+  });
+  out.sort((a,b)=>b[1]-a[1]);
+  return{hits:out.map(x=>x[0]),qt:[...qt,...ex.keys()]};
+}
+/* ---------- picture matching ---------- */
+function hashOf(img){
+  const c=document.createElement("canvas");c.width=72;c.height=64;const x=c.getContext("2d",{willReadFrequently:true});
+  x.fillStyle="#fff";x.fillRect(0,0,72,64);x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";
+  x.drawImage(img,0,0,72,64);const d=x.getImageData(0,0,72,64).data;
+  const g=new Float32Array(72);// 8 rows x 9 cols, area average
+  const cnt=new Float32Array(72);
+  for(let y=0;y<64;y++)for(let xx=0;xx<72;xx++){const o=(y*72+xx)*4,l=d[o]*.299+d[o+1]*.587+d[o+2]*.114,k=(y>>3)*9+(xx>>3);g[k]+=l;cnt[k]++}
+  let hi=0,lo=0,bit=0;
+  for(let r=0;r<8;r++)for(let cc=0;cc<8;cc++){
+    const b=(g[r*9+cc+1]/cnt[r*9+cc+1])>(g[r*9+cc]/cnt[r*9+cc])?1:0;
+    if(bit<32)hi=((hi<<1)|b)>>>0;else lo=((lo<<1)|b)>>>0;bit++;
+  }
+  return[hi,lo];
+}
+const pop=v=>{v=v-((v>>>1)&0x55555555);v=(v&0x33333333)+((v>>>2)&0x33333333);return(((v+(v>>>4))&0x0F0F0F0F)*0x01010101)>>>24};
+let HS=null;
+function hashes(){
+  if(HS)return HS;HS=new Uint32Array(ROWS.length*2);
+  ROWS.forEach((r,i)=>{const h=r[6]||"0000000000000000";HS[2*i]=parseInt(h.slice(0,8),16)>>>0;HS[2*i+1]=parseInt(h.slice(8),16)>>>0});
+  return HS;
+}
+let lastImg=null;
+function matchPicture(img){
+  const [hi,lo]=hashOf(img),H=hashes(),cls=$("#cls").value,out=[];
+  for(let i=0;i<ROWS.length;i++){
+    if(!ROWS[i][6])continue;
+    const d=pop((H[2*i]^hi)>>>0)+pop((H[2*i+1]^lo)>>>0);
+    if(d<=16){const m=IDX[ROWS[i][0]];if(cls&&m.class!==cls)continue;out.push([i,d])}
+  }
+  out.sort((a,b)=>a[1]-b[1]);return out.slice(0,120);
+}
+function showPicture(file){
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{
+    lastImg=img;
+    const ms=matchPicture(img);
+    $("#dtext").innerHTML='<img src="'+url+'" alt=""><span><button class="btn line" id="ocrbtn">Read the text in this picture</button> <button class="btn line" id="pick2">Another picture</button></span>';
+    $("#pick2").onclick=()=>$("#file").click();$("#ocrbtn").onclick=()=>readText(img);
+    hits=ms.map(x=>x[0]);hits._d=Object.fromEntries(ms);curQ=[];lastMode="pic";
+    $("#status").textContent=ms.length?ms.length+" close matches by overall look. Smaller number = closer.":"No close look-alike found. Try Read the text in this picture.";
+    $("#res").innerHTML="";shown=0;more();
+  };
+  img.src=url;
+}
+async function readText(img){
+  const st=$("#status");st.textContent="Loading the text reader (about 10 MB the first time)...";
+  try{
+    if(!window.Tesseract){await new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+    st.textContent="Reading the picture...";
+    const c=document.createElement("canvas");const sc=Math.min(2,1600/Math.max(img.width,img.height));c.width=img.width*sc;c.height=img.height*sc;c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    const r=await Tesseract.recognize(c,"eng");
+    const words=(r.data.text.match(/[A-Za-z][A-Za-z\-]{3,}/g)||[]);
+    const uniq=[...new Set(words.map(w=>w.toLowerCase()))].filter(w=>!STOP.has(w)).slice(0,14);
+    if(!uniq.length){st.textContent="I could not read any words in that picture.";return}
+    $("#q").value=uniq.join(" ");st.textContent="Words read: "+uniq.join(", ");
+    await run(true);
+  }catch(e){st.textContent="The text reader could not load. Check your connection and try again."}
+}
+/* ---------- results ---------- */
+function more(){
+  const box=$("#res"),end=Math.min(hits.length,shown+PER);
+  for(let k=shown;k<end;k++){
+    const i=hits[k],r=ROWS[i],m=IDX[r[0]];
+    const d=document.createElement("div");d.className="tile";d._i=i;
+    const oc=r[5]?'<div class="oc">'+hl(r[5].slice(0,140),curQ)+"</div>":"";
+    d.innerHTML='<div class="im">Loading</div><div class="tx">'+(hits._d?'<span class="dist">'+hits._d[i]+"</span>":"")+"<b>"+hl(r[4]||m.title,curQ)+'</b><div class="dk">'+esc(m.title)+"</div>"+oc+"</div>";
+    d.addEventListener("click",()=>openLb(i));box.appendChild(d);io.observe(d);
+  }
+  shown=end;$("#more").style.display=shown<hits.length?"":"none";
+  $("#more").textContent="Show more ("+(hits.length-shown)+" left)";
+}
+async function run(keep){
+  const q=$("#q").value.trim();if(!q){return}
+  $("#status").textContent=keep?$("#status").textContent:"Searching...";
+  const r=await textSearch(q);hits=r.hits;curQ=r.qt;lastMode="txt";
+  if(!keep)$("#status").textContent=hits.length+" images match";
+  else $("#status").textContent+=" | "+hits.length+" images match";
+  $("#res").innerHTML="";shown=0;
+  if(!hits.length)$("#res").innerHTML='<div class="hint" style="grid-column:1/-1;padding:20px">No images match. Try fewer or different words.</div>';
+  more();
+}
+let cur=-1;
+async function openLb(i){
+  const r=ROWS[i],m=IDX[r[0]];cur=i;
+  const u=await imgUrl(m.id,r[1]);
+  $("#lb img").src=u;$("#lb .cap").innerHTML="<b>"+esc(r[4]||"")+"</b><br>"+esc(m.title)+(r[5]?"<br><span style='opacity:.8'>"+esc(r[5].slice(0,200))+"</span>":"");
+  $("#open").href="library.html#"+m.id+"/"+(r[2]?"c":"p")+r[3];
+  $("#lb").style.display="flex";
+}
+$("#close").onclick=()=>$("#lb").style.display="none";
+$("#lb").addEventListener("click",e=>{if(e.target===$("#lb")||e.target.tagName==="IMG")$("#lb").style.display="none"});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#lb").style.display="none"});
+$("#go").onclick=()=>run(false);
+$("#q").addEventListener("keydown",e=>{if(e.key==="Enter")run(false)});
+$("#cls").onchange=()=>{if(lastMode==="pic"&&lastImg){const ms=matchPicture(lastImg);hits=ms.map(x=>x[0]);hits._d=Object.fromEntries(ms);$("#res").innerHTML="";shown=0;more()}else run(false)};
+$("#ocronly").onchange=()=>run(false);
+$("#more").onclick=more;
+$("#pick").onclick=()=>$("#file").click();
+$("#file").onchange=e=>{if(e.target.files[0])showPicture(e.target.files[0])};
+const dz=$("#drop");
+["dragenter","dragover"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add("over")}));
+["dragleave","drop"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove("over")}));
+dz.addEventListener("drop",e=>{const f=e.dataTransfer.files[0];if(f&&f.type.startsWith("image/"))showPicture(f)});
+document.addEventListener("paste",e=>{const it=[...(e.clipboardData||{}).items||[]].find(x=>x.type.startsWith("image/"));if(it)showPicture(it.getAsFile())});
+(async()=>{
+  io=new IntersectionObserver(es=>es.forEach(async e=>{
+    if(!e.isIntersecting)return;io.unobserve(e.target);
+    const r=ROWS[e.target._i],m=IDX[r[0]],box=e.target.querySelector(".im");
+    try{const u=await imgUrl(m.id,r[1]);const im=new Image();im.onload=()=>{box.innerHTML="";box.appendChild(im)};im.src=u}catch(x){box.textContent="Image unavailable"}
+  }),{rootMargin:"500px"});
+  try{
+    const [a,b]=await Promise.all([fetch("data/index.json").then(r=>r.json()),fetch("data/images.json").then(r=>r.json())]);
+    IDX=a;ROWS=b.rows;
+    [...new Set(IDX.map(m=>m.class))].forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;$("#cls").appendChild(o)});
+    $("#status").textContent=ROWS.length.toLocaleString()+" images in the library.";
+    const q=new URLSearchParams(location.search).get("q");if(q){$("#q").value=q;run(false)}
+  }catch(e){$("#status").textContent="Could not load the image index."}
+})();
+})();
+</script>
+</body>
+</html>

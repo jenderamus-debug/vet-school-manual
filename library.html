@@ -83,29 +83,66 @@ details.cd img{max-width:100%;max-height:360px;border-radius:6px;margin:4px 4px 
 .home h2{color:var(--maroon-d);margin:4px 0 8px}
 .stat{display:inline-block;margin:0 18px 8px 0}
 .stat b{font-size:22px;color:var(--maroon)}
-@media(max-width:900px){.layout{flex-direction:column}aside{position:static;width:100%;max-height:none}}
+
+header h1{flex:none}
+.hl{display:flex;gap:10px;align-items:center;margin-left:auto;order:2}
+.searchbox{order:1}
+.nl{color:#fff;font-weight:700;font-size:14px;border:2px solid var(--pink);border-radius:8px;padding:6px 11px;text-decoration:none;white-space:nowrap}
+#menu{display:none;background:transparent;border:2px solid var(--pink);border-radius:8px;width:42px;height:38px;padding:0;flex-direction:column;justify-content:center;align-items:center;gap:4px}
+#menu span{display:block;width:18px;height:2px;background:#fff;border-radius:2px}
+#ov{display:none;position:fixed;inset:0;background:rgba(40,10,22,.5);z-index:55}
+.card,.stext,.ntext{overflow-wrap:break-word}
+details.cd .back table{display:block;overflow-x:auto;max-width:100%}
+@media(max-width:900px){
+ html,body{font-size:15.5px}
+ header{padding:8px 12px;gap:8px 10px}
+ header h1{font-size:16.5px}
+ #menu{display:flex}
+ .searchbox{order:3;flex:1 1 100%;min-width:0}
+ .searchbox input{min-width:0;padding:9px 12px}
+ .nl{padding:5px 9px;font-size:13px}
+ .layout{display:block;padding:10px}
+ aside{position:fixed;left:0;top:0;bottom:0;width:88vw;max-width:360px;max-height:none;z-index:60;border-radius:0 14px 14px 0;transform:translateX(-105%);transition:transform .22s ease;box-shadow:4px 0 24px rgba(0,0,0,.25);padding:14px 12px 40px}
+ body.nav-open aside{transform:none}
+ body.nav-open #ov{display:block}
+ body.nav-open{overflow:hidden}
+ .chip{padding:6px 12px;font-size:14px}
+ .lecl li{padding:10px 8px;font-size:14.5px}
+ .card{padding:12px 13px}
+ .tabs button{padding:8px 12px}
+ .thumbs img{height:72px}
+ details.cd{padding:10px 11px}
+ details.cd>summary{padding:2px 0}
+ .imgs img,details.cd img{max-height:300px}
+ html{scroll-padding-top:120px}
+}
+@media(max-width:400px){.nl{padding:5px 7px;font-size:12.5px}header h1{font-size:15px}}
+
 </style>
 </head>
 <body>
 <header>
-  <a href="index.html" style="color:#fff;font-weight:700;font-size:14px;border:2px solid #b5697d;border-radius:8px;padding:5px 11px;text-decoration:none">Manual</a><h1 id="home">Vet School Notes Library</h1>
+  <button id="menu" aria-label="Open filters and lectures" aria-expanded="false"><span></span><span></span><span></span></button>
+  <h1 id="home">Vet School Notes Library</h1>
+  <div class="hl"><a class="nl" href="index.html">Manual</a><a class="nl" href="images.html">Image search</a><button class="btn ghost" id="asktoggle">Ask</button></div>
   <div class="searchbox">
-    <input id="q" type="search" placeholder="Search every Anki card and study guide (try: fenestration, DCM, speculum)" autocomplete="off">
+    <input id="q" type="search" enterkeyhint="search" placeholder="Search every Anki card and study guide (try: fenestration, DCM, speculum)" autocomplete="off">
     <button class="btn" id="go">Search</button>
   </div>
-  <button class="btn ghost" id="asktoggle" style="display:none">Ask your notes</button>
 </header>
+<div id="ov"></div>
 <div class="layout">
   <aside id="side"></aside>
   <main id="main"><div class="empty">Loading your notes...</div></main>
 </div>
 <div id="lightbox"><img alt=""></div>
+<script src="sem.js"></script>
 <script>
 (function(){
 "use strict";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let IDX=[],CH=[],cache={},filters={species:null,topic:null,cls:null},curLect=null,askOn=false,sample=null;
+let IDX=[],CH=[],cache={},filters={species:null,topic:null,cls:null},curLect=null;
 
 /* ---------- sanitize card html ---------- */
 const OKTAGS=new Set(["B","I","U","BR","IMG","SPAN","DIV","UL","OL","LI","SUP","SUB","TABLE","TBODY","THEAD","TR","TD","TH","STRONG","EM","P","FONT","H3","H4"]);
@@ -153,13 +190,18 @@ function pass(i){
   if(curLect&&curLect.scope)return CH[i][0]===curLect.i;
   return true;
 }
-function search(q,limit){
+function search(q,limit,ex){
   const qt=tok(q).filter(w=>!STOP.has(w));
-  if(!qt.length)return{hits:[],qt:[]};
+  if(!qt.length&&!(ex&&ex.size))return{hits:[],qt:[]};
   const N=CH.length,score=new Map(),ql=q.toLowerCase().trim();
-  qt.forEach(w=>{
-    const terms=[[w,1]];
-    if(w.length>=4){for(const v of vocab){if(v!==w&&v.startsWith(w))terms.push([v,.55])}}
+  const hasT=w=>inv.has(w)||(w.length>=4&&vocab.some(v=>v.startsWith(w)));
+  const gone=qt.some(w=>!hasT(w));
+  const SPW=new Set("dog dogs canine cat cats feline horse horses equine mare cow cows cattle bovine calf calves pig pigs swine porcine sheep goat goats camelid camelids llama alpaca bird birds rabbit ferret".split(" "));
+  let qall=qt.filter(hasT).map(w=>[w,SPW.has(w)?.35:1]);if(ex)ex.forEach((wt,t)=>{if(!qt.includes(t)&&hasT(t))qall.push([t,gone?Math.max(wt,.9):wt])});
+  const tot=qall.reduce((a,x)=>a+x[1],0)||1,cov=new Map(),lastg=new Map();
+  qall.forEach(([w,w0],g)=>{
+    const terms=[[w,w0]];
+    if(w.length>=4){for(const v of vocab){if(v!==w&&v.startsWith(w))terms.push([v,.55*w0])}}
     terms.forEach(([term,wt])=>{
       const a=inv.get(term);if(!a)return;
       const df=a.length/2,idf=Math.log(1+(N-df+.5)/(df+.5));
@@ -167,6 +209,7 @@ function search(q,limit){
         const i=a[k],tf=a[k+1];
         const s=wt*idf*(tf*2.2)/(tf+1.2*(.25+.75*dl[i]/avg));
         score.set(i,(score.get(i)||0)+s);
+        if(lastg.get(i)!==g){lastg.set(i,g);cov.set(i,(cov.get(i)||0)+w0)}
       }
     });
   });
@@ -174,6 +217,7 @@ function search(q,limit){
   score.forEach((s,i)=>{
     if(!pass(i))return;
     const m=IDX[CH[i][0]];
+    s*=.35+.65*(cov.get(i)||0)/tot;
     const tt=tok(m.title+" "+(CH[i][1]===0?CH[i][3].split("\n")[0]:""));
     qt.forEach(w=>{if(tt.includes(w))s+=1.3});
     if(qt.length>1&&CH[i][3].toLowerCase().includes(ql))s+=5;
@@ -182,6 +226,20 @@ function search(q,limit){
   });
   out.sort((a,b)=>b[1]-a[1]);
   return{hits:out.slice(0,limit||60),qt};
+}
+async function smartSearch(q,limit,extra){
+  let ex=new Map(),z=null,B=null;
+  try{await Sem.load();ex=Sem.expand(q);if(extra)extra.forEach(t=>{if(!ex.has(t))ex.set(t,.8)});z=Sem.vec(q+" "+[...ex.keys()].join(" "));if(z)B=await Sem.docs("lib")}catch(e){}
+  const r=search(q,400,ex);
+  let hits=r.hits;
+  if(z&&B){
+    const sc=Sem.scores(z,B),kw=hits.map(h=>h[0]);
+    const order=Sem.blend(kw,sc,{w:.35,min:.6,ok:i=>pass(i)});
+    const byI=new Map(hits);
+    hits=order.map(i=>[i,byI.get(i)||0]);
+  }
+  const qt=[...new Set([...tok(q).filter(w=>!STOP.has(w)),...ex.keys()])];
+  return{hits:hits.slice(0,limit||60),qt};
 }
 function snippet(text,qt){
   const low=text.toLowerCase();let pos=-1;
@@ -253,7 +311,11 @@ function side(){
   h+="</ul>";
   $("#side").innerHTML=h;
 }
+const navSet=o=>{document.body.classList.toggle("nav-open",o);$("#menu").setAttribute("aria-expanded",o)};
+$("#menu").addEventListener("click",()=>navSet(!document.body.classList.contains("nav-open")));
+$("#ov").addEventListener("click",()=>navSet(false));
 $("#side").addEventListener("click",e=>{
+  if(e.target.closest("li[data-i]"))navSet(false);
   const b=e.target.closest("[data-f]");
   if(b){const f=b.dataset.f,v=b.dataset.v;filters[f]=filters[f]===v?null:v;side();if($("#q").value.trim())doSearch();else home();return}
   const li=e.target.closest("li[data-i]");if(li)openLect(+li.dataset.i);
@@ -265,19 +327,22 @@ function home(){
   const vis=IDX.filter(m=>m.guide||m.nCards);const pages=vis.filter(m=>m.guide).reduce((a,m)=>a+m.nPages,0),cards=vis.reduce((a,m)=>a+m.nCards,0);
   $("#main").innerHTML=`<div class="card home"><h2>Your notes, in one place</h2>
   <div><span class="stat"><b>${vis.length}</b><br>Anki decks and study guides</span><span class="stat"><b>${pages.toLocaleString()}</b><br>study guide sections</span><span class="stat"><b>${cards.toLocaleString()}</b><br>Anki cards</span></div>
-  <p class="hint">Every Anki card from your decks and your study guides are searchable above. Full study guides in Google Docs: <a href="https://docs.google.com/document/d/112FZH4TuXa-4z2Cv2LAzNytoykb5mZqx_acKPcWWvNg/edit" target="_blank" rel="noopener">SA Dx &amp; Tx</a> and <a href="https://docs.google.com/document/d/1EYLYunyQ7CIKWgFVootUmjDoH2fvvL_PCkiAAWs8_OM/edit" target="_blank" rel="noopener">LA Dx &amp; Tx</a>. Use the filters on the left to narrow by large or small animal, topic or class, or open a lecture from the list. Click an image to enlarge it.</p></div>`+askHtml();
-  bindAsk();
+  <p class="hint">Every Anki card from your decks and your study guides are searchable above. Full study guides in Google Docs: <a href="https://docs.google.com/document/d/112FZH4TuXa-4z2Cv2LAzNytoykb5mZqx_acKPcWWvNg/edit" target="_blank" rel="noopener">SA Dx &amp; Tx</a> and <a href="https://docs.google.com/document/d/1EYLYunyQ7CIKWgFVootUmjDoH2fvvL_PCkiAAWs8_OM/edit" target="_blank" rel="noopener">LA Dx &amp; Tx</a>. Use the filters on the left to narrow by large or small animal, topic or class, or open a lecture from the list. Click an image to enlarge it.</p></div>`;
+  $("#main").insertAdjacentHTML("afterbegin",'<div class="card" style="display:flex;gap:8px;flex-wrap:wrap"><input id="hq" style="flex:1;min-width:200px;padding:10px 12px;border-radius:8px;border:2px solid var(--pink);font:inherit" placeholder="Ask a question, for example: what are the complications of equine castration?"><button class="btn dark" id="hgo">Ask</button></div>');
+  const go=()=>{const v=$("#hq").value.trim();askPage(v)};$("#hgo").addEventListener("click",go);$("#hq").addEventListener("keydown",e=>{if(e.key==="Enter")go()});
 }
 let lastResults=null;
 async function doSearch(){
   const q=$("#q").value.trim();if(!q){home();return}
   curLect=null;location.hash="";side();
-  const {hits,qt}=search(q,60);
+  $("#main").innerHTML='<div class="empty">Searching...</div>';
+  const {hits,qt}=await smartSearch(q,60);
   lastResults={q,hits,qt};
-  let h=askOn?askHtml():"";
-  if(!hits.length){$("#main").innerHTML=h+`<div class="empty">No matches for "${esc(q)}". Try a shorter or different term.</div>`;bindAsk();return}
+  let h='<div style="margin:0 0 10px"><button class="btn dark" id="askq">Ask this as a question</button> <span class="hint">Written answer from your notes</span></div>';
+  if(!hits.length){$("#main").innerHTML=h+`<div class="empty">No matches for "${esc(q)}". Try a shorter or different term.</div>`;$("#askq").addEventListener("click",()=>askPage(q));return}
   h+=`<div class="hint" style="margin:0 0 10px">${hits.length} best matches for "${esc(q)}"</div><div id="results"></div>`;
-  $("#main").innerHTML=h;bindAsk();
+  $("#main").innerHTML=h;
+  $("#askq").addEventListener("click",()=>askPage(q));
   const box=$("#results");
   const io=new IntersectionObserver(es=>{es.forEach(en=>{
     if(!en.isIntersecting)return;io.unobserve(en.target);
@@ -302,8 +367,7 @@ async function openLect(i,target,tab){
   let mode=tab||(m.guide?"pages":"cards");
   const nm=m.guide?"Study guide":"Slides and notes";
   $("#main").innerHTML=`<div class="card lh"><h2>${esc(m.title)}</h2><div class="tagrow"><span class="tag">${esc(m.class)}</span><span class="tag">${esc(m.species)}</span>${m.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
-   <div class="tabs">${hasP&&m.guide?`<button data-t="pages" class="${mode==="pages"?"on":""}">${nm} (${d.pages.length})</button>`:""}${hasC?`<button data-t="cards" class="${mode==="cards"?"on":""}">Anki cards (${d.cards.length})</button>`:""}<button data-t="find" class="">Search only this lecture</button></div></div>${askOn?askHtml():""}<div id="body"></div>`;
-  bindAsk();
+   <div class="tabs">${hasP&&m.guide?`<button data-t="pages" class="${mode==="pages"?"on":""}">${nm} (${d.pages.length})</button>`:""}${hasC?`<button data-t="cards" class="${mode==="cards"?"on":""}">Anki cards (${d.cards.length})</button>`:""}<button data-t="find" class="">Search only this lecture</button></div></div><div id="body"></div>`;
   $(".tabs").addEventListener("click",e=>{
     const b=e.target.closest("button");if(!b)return;
     if(b.dataset.t==="find"){curLect.scope=true;const q=$("#q").value.trim();if(q)doSearchScoped();else{$("#q").focus();$("#q").placeholder="Search inside this lecture..."}return}
@@ -354,38 +418,44 @@ function renderBody(d,mode,target){
 }
 
 /* ---------- ask ---------- */
-function askHtml(){
-  if(!sample)return "";
-  return `<div class="askbox"><div class="glabel" style="margin-bottom:6px">Ask your notes</div><textarea id="aq" placeholder="Ask a question in plain language, for example: what are the complications of equine castration and how are they managed?"></textarea><div class="askrow"><button class="btn dark" id="ago">Ask</button><span class="hint" id="ast">Answers come only from the notes, decks and study guides in this library. Filters on the left apply.</span></div><div id="aout"></div></div>`;
-}
-function bindAsk(){
-  const b=$("#ago");if(!b)return;
-  b.addEventListener("click",ask);
+function askPage(q0){
+  curLect=null;location.hash="";side();
+  $("#main").innerHTML=`<div class="askbox"><div class="glabel" style="margin-bottom:6px;font-size:17px">Ask your notes</div><textarea id="aq" placeholder="Ask a question in plain language, for example: what are the complications of equine castration and how are they managed?">${esc(q0||"")}</textarea><div class="askrow"><button class="btn dark" id="ago">Ask</button><span class="hint">Answers come only from the notes, decks and study guides in this library. Filters on the left apply. Ctrl or Cmd + Enter also sends.</span></div><div id="aout"></div></div>`;
+  $("#ago").addEventListener("click",ask);
   $("#aq").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))ask()});
+  window.scrollTo(0,0);
+  if(q0)ask();else $("#aq").focus();
+}
+async function post(body){
+  const r=await fetch("/api/ask",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok||!j){const er=new Error("ask");er.status=r.status;throw er}
+  return j;
 }
 async function ask(){
-  const q=$("#aq").value.trim();if(!q||!sample)return;
-  const out=$("#aout");out.innerHTML='<div class="answer">Thinking...</div>';
-  const {hits}=search(q,40);
+  const q=$("#aq").value.trim();if(!q)return;
+  const out=$("#aout");out.innerHTML='<div class="answer">Looking through your notes...</div>';
+  let terms=null;
+  try{terms=(await post({mode:"expand",question:q})).terms}catch(e){if(e.status===404||e.status===405){out.innerHTML='<div class="answer">Ask is not switched on for this site yet. Search still works.</div>';return}}
+  const {hits}=await smartSearch(q,40,terms?Sem.tok(terms):null);
   const top=hits.slice(0,10).map(h=>h[0]);
   if(!top.length){out.innerHTML='<div class="answer">I could not find anything about that in the library. Try different wording.</div>';return}
-  let ctx="",n=0;const used=[];
-  top.forEach(i=>{const c=CH[i],m=IDX[c[0]];n++;used.push(i);
-    ctx+=`[${n}] (${m.title}; ${kindLabel(c)[0]}${c[1]===0&&!m.guide?" slide "+c[2]:""})\n${c[3].slice(0,1500)}\n\n`});
-  const prompt=`You are helping a veterinary student look things up in her own notes. Answer the question using ONLY the excerpts below, which come from her lecture slide notes, Anki cards and study guides. Be direct and organized, with short bullets when listing. Cite the excerpt numbers in square brackets after each fact, like [2]. If the excerpts do not cover part of the question, say that plainly instead of filling in from outside knowledge.\n\nQuestion: ${q}\n\nExcerpts:\n${ctx}`;
+  out.innerHTML='<div class="answer">Writing the answer...</div>';
+  const ex=top.map(i=>{const c=CH[i],m=IDX[c[0]];return{title:m.title+"; "+kindLabel(c)[0]+(c[1]===0&&!m.guide?" slide "+c[2]:""),text:c[3]}});
   try{
-    const r=await sample(prompt,{modelTier:"default",cache:false,onText:({text})=>{out.innerHTML='<div class="answer"></div>';out.firstChild.textContent=text}});
+    const j=await post({mode:"answer",question:q,excerpts:ex});
     out.innerHTML='<div class="answer"></div><div class="srcs"></div>';
-    out.querySelector(".answer").textContent=r.text;
+    const al=out.querySelector(".answer");al.innerHTML=esc(j.answer).replace(/\[(\d{1,2})\]/g,(m,n)=>top[+n-1]!==undefined?'<b class="cite" data-n="'+n+'" style="color:var(--maroon);cursor:pointer">['+n+']</b>':m);
     const sr=out.querySelector(".srcs");
-    used.forEach((i,k)=>{
+    top.forEach((i,k)=>{
       const c=CH[i],m=IDX[c[0]];const el=document.createElement("div");el.className="src";
       el.innerHTML=`<b>[${k+1}]</b> ${esc(m.title)} <span class="hint">(${kindLabel(c)[0]}${c[1]===0&&!m.guide?", slide "+c[2]:""})</span>`;
       el.addEventListener("click",()=>openLect(c[0],c));sr.appendChild(el);
     });
+    al.querySelectorAll(".cite").forEach(b=>b.addEventListener("click",()=>{const c=CH[top[+b.dataset.n-1]];openLect(c[0],c)}));
   }catch(e){
     out.innerHTML='<div class="answer"></div>';
-    out.firstChild.textContent=(e&&e.code==="rate_limited")?"Too many questions at once. Wait a moment and try again.":(e&&e.code==="not_granted")?"Asking is not enabled for this page.":"Something went wrong while asking. Try again.";
+    out.firstChild.textContent=e.status===429?"Too many questions at once. Wait a moment and try again.":e.status===404?"Ask is not switched on for this site yet. Search still works.":"The answer service did not respond. Try again in a moment.";
   }
 }
 
@@ -393,20 +463,21 @@ async function ask(){
 $("#go").addEventListener("click",doSearch);
 $("#q").addEventListener("keydown",e=>{if(e.key==="Enter")doSearch()});
 $("#home").addEventListener("click",()=>{$("#q").value="";home()});
-$("#asktoggle").addEventListener("click",()=>{
-  askOn=!askOn;$("#asktoggle").classList.toggle("on",askOn);
-  if(curLect&&!curLect.scope)openLect(curLect.i);else if($("#q").value.trim())doSearch();else home();
-  setTimeout(()=>{const a=$("#aq");if(a)a.focus()},50);
-});
+$("#asktoggle").addEventListener("click",()=>askPage(""));
 document.addEventListener("click",e=>{
   const im=e.target.closest(".imgs img,details.cd img,.thumbs img");
   if(im&&!e.target.closest(".res")){$("#lightbox img").src=im.src;$("#lightbox").style.display="flex"}
 });
 $("#lightbox").addEventListener("click",()=>{$("#lightbox").style.display="none"});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#lightbox").style.display="none"});
+function parseHash(){
+  const [id,t]=location.hash.slice(1).split("/");const i=IDX.findIndex(m=>m.id===id);let target=null;
+  if(i>=0&&t){const mm=/^([cp])(\d+)$/.exec(t);if(mm)target=[i,mm[1]==="c"?1:0,+mm[2]]}
+  return{i,target};
+}
 window.addEventListener("hashchange",()=>{
-  const id=location.hash.slice(1);if(!id)return;
-  const i=IDX.findIndex(m=>m.id===id);if(i>=0&&(!curLect||curLect.i!==i))openLect(i);
+  if(!location.hash.slice(1))return;
+  const {i,target}=parseHash();if(i>=0&&(target||!curLect||curLect.i!==i))openLect(i,target,target?(target[1]===1?"cards":"pages"):undefined);
 });
 (async function(){
   try{
@@ -414,14 +485,8 @@ window.addEventListener("hashchange",()=>{
     IDX=a;CH=b.filter(c=>c[1]===1||a[c[0]].guide);buildIndex();
   }catch(e){$("#main").innerHTML='<div class="empty">Could not load the notes data.</div>';return}
   side();
-  const id=location.hash.slice(1),i=IDX.findIndex(m=>m.id===id);
-  if(i>=0)openLect(i);else home();
-  try{
-    if(window.claude&&window.claude.use){
-      const s=await window.claude.use("sample");
-      if(s){sample=s;$("#asktoggle").style.display="";}
-    }
-  }catch(e){}
+  const {i,target}=parseHash();
+  if(i>=0)openLect(i,target,target?(target[1]===1?"cards":"pages"):undefined);else home();
 })();
 })();
 </script>

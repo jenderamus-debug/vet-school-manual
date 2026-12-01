@@ -73,21 +73,63 @@ mark{background:#ecc6d0;border-radius:3px;padding:0 2px}
 .hint{color:var(--muted);font-size:13.5px;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 .zoom{position:fixed;inset:0;background:rgba(40,10,22,.88);z-index:50;display:flex;align-items:center;justify-content:center;cursor:zoom-out}
 .zoom img{max-width:94vw;max-height:94vh;background:#fff;border-radius:6px}
-@media(max-width:860px){.wrap{flex-direction:column}nav.toc{position:static;width:auto;max-height:none}article,.box{padding:18px}}
+
+header h1{flex:none}
+.hl{display:flex;gap:10px;align-items:center;margin-left:auto;order:2}
+.sb{order:1}
+#menu{display:none;background:transparent;border:2px solid var(--pink);border-radius:8px;width:42px;height:38px;padding:0;flex-direction:column;justify-content:center;align-items:center;gap:4px}
+#menu span{display:block;width:18px;height:2px;background:#fff;border-radius:2px}
+#ov{display:none;position:fixed;inset:0;background:rgba(40,10,22,.5);z-index:55}
+details.otp>summary{cursor:pointer;font-weight:700;list-style:none}details.otp>summary::-webkit-details-marker{display:none}details.otp>summary::after{content:' \25BE';color:var(--maroon)}
+article,main,.cc{overflow-wrap:break-word}
+td figure{margin:6px 0}td figure img{max-height:260px}
+@media(max-width:860px){
+ body{font-size:16px}
+ header{padding:8px 12px;gap:8px 10px}
+ header h1{font-size:17px}
+ #menu{display:flex}
+ .hl{order:2;margin-left:auto}
+ .sb{order:3;flex:1 1 100%;min-width:0}
+ .sb input{min-width:0}
+ .wrap{padding:10px 10px 40px;display:block}
+ nav.toc{position:fixed;left:0;top:0;bottom:0;width:88vw;max-width:350px;max-height:none;border-radius:0 14px 14px 0;z-index:60;transform:translateX(-105%);transition:transform .22s ease;box-shadow:4px 0 24px rgba(0,0,0,.25);padding:14px 12px 40px;font-size:15px}
+ body.nav-open nav.toc{transform:none}
+ body.nav-open #ov{display:block}
+ body.nav-open{overflow:hidden}
+ .el a{padding:10px 10px}
+ details.chd>summary{padding:10px 8px}
+ .chip{padding:6px 13px;font-size:14px}
+ article,.box{padding:16px 14px 22px;border-radius:12px}
+ article h1{font-size:25px}
+ article h2{font-size:21px;margin-top:28px}
+ article h3{font-size:17.5px}
+ article ul,article ol{padding-left:19px}
+ .otp{padding:10px 12px}.otp a{margin:4px 14px 4px 0}
+ table{font-size:13.5px}th,td{padding:5px 7px}
+ td figure img{max-height:200px}
+ figure img{max-height:340px}
+ .pn{flex-direction:column}
+ .cc{padding:13px 14px}
+ html{scroll-padding-top:128px}
+}
+@media(max-width:380px){.btn.ghost{padding:7px 10px}.lk{font-size:13px}}
+
 @media print{header,nav.toc,.pn,.otp{display:none}.wrap{display:block}article{border:0;padding:0}body{background:#fff}}
 </style>
 </head>
 <body>
 <header>
+<button id="menu" aria-label="Open chapters" aria-expanded="false"><span></span><span></span><span></span></button>
 <h1 id="home">Vet School Manual</h1>
-<div class="sb"><input id="q" type="search" placeholder="Search the manual (try: murmur grade, pimobendan, tamponade)"><button class="btn" id="go">Search</button></div>
-<button class="btn ghost" id="asktoggle" style="display:none">Ask</button>
-<a class="lk" href="library.html">Source library</a>
+<div class="hl"><button class="btn ghost" id="asktoggle">Ask</button><a class="lk" href="library.html">Library</a></div>
+<div class="sb"><input id="q" type="search" enterkeyhint="search" placeholder="Search the manual (try: murmur grade, pimobendan, tamponade)"><button class="btn" id="go">Search</button></div>
 </header>
+<div id="ov"></div>
 <div class="wrap">
 <nav class="toc" id="toc"></nav>
 <main id="main"></main>
 </div>
+<script src="sem.js"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s);
@@ -103,22 +145,42 @@ function buildIndex(){
     const t=toks(e.title+" "+e.keywords+" "+s.h+" "+s.text).map(stem);
     const tf={};t.forEach(w=>tf[w]=(tf[w]||0)+1);
     const hd=new Set(toks(e.title+" "+e.keywords+" "+s.h).map(stem));
-    DOCS.push({ei,s,tf,len:t.length,hd});
+    DOCS.push({i:DOCS.length,ei,s,tf,len:t.length,hd});
     Object.keys(tf).forEach(w=>DF[w]=(DF[w]||0)+1);
   }));
   AVG=DOCS.reduce((a,d)=>a+d.len,0)/DOCS.length;
 }
-function search(q){
-  const qt=[...new Set(toks(q).map(stem))];if(!qt.length)return[];
-  const N=DOCS.length;
-  return DOCS.map(d=>{
-    let sc=0;
-    qt.forEach(w=>{const f=d.tf[w]||0;if(!f)return;
+const SPW=new Set("dog dogs canin canine cat cats feline horse horses equine mare cow cows cattle bovine calf calves pig pigs swine porcine sheep goat goats camelid camelids llama alpaca bird birds rabbit ferret".split(" ").map(w=>w.length>4?w.replace(/(ing|ed|es|s)$/,""):w));
+function search(q,ex){
+  const base=[...new Set(toks(q).map(stem))];if(!base.length&&!(ex&&ex.size))return[];
+  const terms=base.map(w=>[w,SPW.has(w)?.35:1]);
+  if(ex)ex.forEach((w,t)=>{const st=stem(t);if(!base.includes(st)&&!terms.some(x=>x[0]===st))terms.push([st,w])});
+  const N=DOCS.length,out=[];
+  const gone=base.some(w=>!DF[w]);
+  const live=terms.filter(t=>DF[t[0]]).map(t=>[t[0],gone&&t[1]<1?Math.max(t[1],.9):t[1]]);
+  const tot=live.reduce((a,t)=>a+t[1],0)||1;
+  DOCS.forEach(d=>{
+    if(!filterSp(d.ei))return;
+    let sc=0,cov=0;
+    live.forEach(([w,wt])=>{const f=d.tf[w]||0;if(!f)return;cov+=wt;
       const idf=Math.log(1+(N-(DF[w]||0)+.5)/((DF[w]||0)+.5));
-      sc+=idf*(f*2.2)/(f+1.2*(.25+.75*d.len/AVG))+(d.hd.has(w)?idf*1.5:0)});
-    return[d,sc]}).filter(x=>x[1]>0&&species?filterSp(x[0].ei)&&x[1]>0:x[1]>0).sort((a,b)=>b[1]-a[1]);
+      sc+=wt*(idf*(f*2.2)/(f+1.2*(.25+.75*d.len/AVG))+(d.hd.has(w)?idf*1.5:0))});
+    if(sc>0)out.push([d,sc*(.35+.65*cov/tot)]);
+  });
+  return out.sort((a,b)=>b[1]-a[1]);
 }
-function filterSp(ei){return !species||E[ei].species.includes(species)}
+async function smartSearch(q,extra){
+  let ex=new Map(),z=null,B=null;
+  try{await Sem.load();ex=Sem.expand(q);if(extra)extra.forEach(t=>{if(!ex.has(t))ex.set(t,.8)});z=Sem.vec(q+" "+[...ex.keys()].join(" "));if(z)B=await Sem.docs("manual")}catch(e){}
+  const kw=search(q,ex).slice(0,200).map(x=>x[0].i);
+  let order=kw;
+  if(z&&B){const sc=Sem.scores(z,B);order=Sem.blend(kw,sc,{ok:i=>filterSp(DOCS[i].ei)})}
+  return{docs:order.map(i=>DOCS[i]),terms:[...new Set([...toks(q),...ex.keys()])]};
+}
+const SPMAP={cattle:["Cow"],bull:["Cow"],cow:["Cow"],mare:["Horse"],horse:["Horse"],equine:["Horse"],dog:["Dog"],cat:["Cat"],swine:["Swine"],pig:["Swine"],sheep:["Sheep"],goat:["Goat"],"sheep and goat":["Sheep","Goat"],"small ruminant":["Sheep","Goat"],"small ruminants":["Sheep","Goat"],ruminants:["Cow","Sheep","Goat"],camelid:["Camelid"],bird:["Bird"],birds:["Bird"],avian:["Bird"],poultry:["Bird"],chicken:["Bird"],rabbit:["Rabbit"],ferret:["Ferret"],rodent:["Rodent"],reptile:["Reptile"],fish:["Fish"],wildlife:["Wildlife"],cervids:["Wildlife"],deer:["Wildlife"],bison:["Wildlife"],livestock:["Cow","Sheep","Goat","Swine","Horse"]};
+function tagList(e){return e.spn.has("*")?["All species"]:[...e.spn]}
+function normSp(arr){const o=new Set();arr.forEach(x=>String(x).split(/[;,\/]/).forEach(t=>{t=t.trim().toLowerCase();if(!t)return;if(t==="all"||t==="all species"){o.add("*");return}(SPMAP[t]||[]).forEach(v=>o.add(v))}));return o}
+function filterSp(ei){return !species||E[ei].spn.has("*")||E[ei].spn.has(species)}
 function snippet(text,qt){
   const lower=text.toLowerCase();let pos=-1;
   for(const w of qt){const i=lower.indexOf(w);if(i>=0){pos=i;break}}
@@ -154,7 +216,7 @@ function watchFigs(){
 }
 /* views */
 function toc(cur){
-  const sp=[...new Set(E.flatMap(e=>e.species))];
+  const sp=["Dog","Cat","Horse","Cow","Sheep","Goat","Swine","Camelid","Bird","Rabbit","Ferret","Rodent","Reptile","Fish","Wildlife"].filter(x=>E.some(e=>e.spn.has(x)));
   let h='<h4>Species</h4><div class="chips"><button class="chip'+(!species?" on":"")+'" data-sp="">All</button>'+sp.map(s=>'<button class="chip'+(species===s?" on":"")+'" data-sp="'+s+'">'+s+'</button>').join("")+'</div>';
   h+='<h4>Chapters</h4>';
   M.chapters.forEach(c=>{
@@ -171,75 +233,89 @@ function toc(cur){
 }
 function home(){
   toc(null);
-  let h='<div class="box"><h1 style="margin:0 0 6px;color:var(--maroon-d)">Vet School Manual</h1><p class="hint" style="margin-top:0">Everything from the lectures and guides, rewritten into one reference organized by body system. Every statement comes from your notes. Pick a chapter, filter by species, or search.</p></div><div style="height:14px"></div>';
+  let h='<div class="box"><h1 style="margin:0 0 6px;color:var(--maroon-d)">Vet School Manual</h1><p class="hint" style="margin-top:0">Everything from the lectures and guides, rewritten into one reference organized by body system. Every statement comes from your notes. Pick a chapter, filter by species, or search.</p><div style="display:flex;gap:8px;margin-top:10px"><input id="hq" style="flex:1;min-width:0;padding:10px 12px;border-radius:8px;border:2px solid var(--pink);font:inherit;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif" placeholder="Ask a question, for example: when do I start pimobendan?"><button class="btn dark" id="hgo">Ask</button></div></div><div style="height:14px"></div>';
   M.chapters.forEach(c=>{
     const es=c.entries.filter(e=>filterSp(E.indexOf(e)));
     h+='<div class="cc"><h2 style="margin:0 0 4px;color:var(--maroon)">'+esc(c.title)+'</h2><div class="hint" style="margin-bottom:8px">'+es.length+' entries.</div>';
-    es.forEach(e=>h+='<div style="margin:5px 0"><a href="#/'+e.id+'"><b>'+esc(e.title)+'</b></a> '+e.species.map(s=>'<span class="tag">'+s+'</span>').join(" ")+'</div>');
+    es.forEach(e=>h+='<div style="margin:5px 0"><a href="#/'+e.id+'"><b>'+esc(e.title)+'</b></a> '+tagList(e).map(s=>'<span class="tag">'+s+'</span>').join(" ")+'</div>');
     h+="</div>";
   });
-  $("#main").innerHTML=askHtml()+h;bindAsk();window.scrollTo(0,0);
+  $("#main").innerHTML=h;window.scrollTo(0,0);
+  const go=()=>{const v=$("#hq").value.trim();if(v)location.hash="#/ask/"+encodeURIComponent(v)};$("#hgo").onclick=go;$("#hq").addEventListener("keydown",e=>{if(e.key==="Enter")go()});
 }
 function entry(id,secId){
   const e=byId[id];if(!e)return home();
   const ei=E.indexOf(e);toc(id);
   const sibs=M.chapters.find(c=>c.entries.includes(e)).entries;const k=sibs.indexOf(e);
   const pv=sibs[k-1],nx=sibs[k+1];
-  let h=askHtml()+'<article><div class="tags">'+e.species.map(s=>'<span class="tag">'+s+'</span>').join("")+'</div><h1>'+esc(e.title)+'</h1><div class="srcline">Source: '+e.src.split(",").map(function(s,i){s=s.trim();return '<a href="library.html#'+s+'">'+(i==0?'original lecture notes, slides and cards':(TITLES[s]||'source '+(i+1)))+'</a>'}).join(' &middot; ')+'</div>';
-  h+='<div class="otp"><b>On this page</b><br>';
+  let h='<article><div class="tags">'+tagList(e).map(s=>'<span class="tag">'+s+'</span>').join("")+'</div><h1>'+esc(e.title)+'</h1><div class="srcline">Source: '+e.src.split(",").map(function(s,i){s=s.trim();return '<a href="library.html#'+s+'">'+(i==0?'original lecture notes, slides and cards':(TITLES[s]||'source '+(i+1)))+'</a>'}).join(' &middot; ')+'</div>';
+  h+='<details class="otp"'+(innerWidth>860?' open':'')+'><summary>On this page</summary><div style="margin-top:6px">';
   e.secs.forEach(s=>{h+='<a href="#/'+id+'/'+s.id+'">'+esc(s.h)+'</a>';s.subs.forEach(x=>h+='<a href="#/'+id+'/'+x[0]+'" style="font-weight:400;font-size:13px">'+esc(x[1].replace(/:.*$/,""))+'</a>')});
-  h+="</div>";
+  h+="</div></details>";
   e.secs.forEach(s=>{h+='<h2 id="'+s.id+'">'+esc(s.h)+"</h2>"+s.html});
   h+='<div class="pn">'+(pv?'<a href="#/'+pv.id+'"><small>Previous</small>'+esc(pv.title.replace(/:.*$/,""))+"</a>":"<span></span>")+(nx?'<a href="#/'+nx.id+'" style="text-align:right"><small>Next</small>'+esc(nx.title.replace(/:.*$/,""))+"</a>":"<span></span>")+"</div></article>";
-  $("#main").innerHTML=h;bindAsk();watchFigs();
+  $("#main").innerHTML=h;watchFigs();
   if(secId){const el=document.getElementById(secId);if(el)setTimeout(()=>el.scrollIntoView(),50)}else window.scrollTo(0,0);
 }
-function results(q){
+async function results(q){
   toc(null);
-  const qt=[...new Set(toks(q).map(stem))];
-  const rs=search(q).slice(0,25);
-  let h='<div class="box"><b>'+rs.length+' results for "'+esc(q)+'"</b>'+(species?' <span class="hint">(species: '+species+')</span>':"")+'</div><div style="height:12px"></div>';
-  if(!rs.length)h+='<div class="box">Nothing in the manual matches that yet. The manual only has the chapters that have been built so far; the Source library searches every lecture.</div>';
-  rs.forEach(([d])=>{const e=E[d.ei];h+='<a class="res" href="#/'+e.id+'/'+d.s.id+'"><b>'+esc(d.s.h)+'</b><div class="m">'+esc(e.title)+'</div><div>'+snippet(d.s.text,qt)+"</div></a>"});
+  $("#main").innerHTML='<div class="box">Searching...</div>';
+  const r=await smartSearch(q);
+  const qt=[...new Set(toks(q).map(stem))],rs=r.docs.slice(0,25);
+  let h='<div class="box"><b>'+rs.length+' results for "'+esc(q)+'"</b>'+(species?' <span class="hint">(species: '+species+')</span>':"")+'<div style="margin-top:8px"><a class="btn dark" style="text-decoration:none;display:inline-block" href="#/ask/'+encodeURIComponent(q)+'">Ask this as a question</a> <span class="hint">Written answer from the manual text</span></div></div><div style="height:12px"></div>';
+  if(!rs.length)h+='<div class="box">Nothing in the manual matches that. The Source library searches every lecture.</div>';
+  rs.forEach(d=>{const e=E[d.ei];h+='<a class="res" href="#/'+e.id+'/'+d.s.id+'"><b>'+esc(d.s.h)+'</b><div class="m">'+esc(e.title)+'</div><div>'+snippet(d.s.text,r.terms.filter(t=>t.length>2))+"</div></a>"});
   $("#main").innerHTML=h;window.scrollTo(0,0);
 }
 function route(){
   const p=location.hash.replace(/^#\/?/,"").split("/");
   if(p[0]==="search")return results(decodeURIComponent(p.slice(1).join("/")));
+  if(p[0]==="ask")return askPage(decodeURIComponent(p.slice(1).join("/")));
   if(p[0]&&byId[p[0]])return entry(p[0],p[1]);
   home();
 }
 /* ask */
-function askHtml(){
-  if(!sample||!askOn)return"";
-  return'<div class="askbox"><div style="font-weight:700;color:var(--maroon);margin-bottom:6px">Ask the manual</div><textarea id="aq" placeholder="Ask in plain language, for example: how do I stage a dog with MMVD and when do I start pimobendan?"></textarea><div style="margin-top:8px"><button class="btn dark" id="ago">Ask</button> <span class="hint">Answers use only the manual text.</span></div><div id="aout"></div></div>';
+function askPage(q0){
+  toc(null);
+  $("#main").innerHTML='<div class="askbox"><div style="font-weight:700;color:var(--maroon);font-size:18px;margin-bottom:6px">Ask the manual</div><textarea id="aq" placeholder="Ask in plain language, for example: how do I stage a dog with MMVD and when do I start pimobendan?">'+esc(q0||"")+'</textarea><div style="margin-top:8px"><button class="btn dark" id="ago">Ask</button> <span class="hint">Answers use only the manual text. Ctrl or Cmd + Enter also sends.</span></div><div id="aout"></div></div>';
+  $("#ago").onclick=ask;$("#aq").addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter")ask()});
+  window.scrollTo(0,0);
+  if(q0)ask();else $("#aq").focus();
 }
-function bindAsk(){const b=$("#ago");if(!b)return;b.onclick=ask;$("#aq").addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter")ask()})}
+async function post(body){
+  const r=await fetch("/api/ask",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok||!j){const er=new Error("ask");er.status=r.status;er.detail=j&&j.detail;throw er}
+  return j;
+}
 async function ask(){
-  const q=$("#aq").value.trim();if(!q||!sample)return;
-  const out=$("#aout");out.innerHTML='<div class="answer">Thinking...</div>';
-  const rs=search(q).slice(0,8);
+  const q=$("#aq").value.trim();if(!q)return;
+  const out=$("#aout");out.innerHTML='<div class="answer">Looking through the manual...</div>';
+  let terms=null;
+  try{terms=(await post({mode:"expand",question:q})).terms}catch(e){if(e.status===404||e.status===405){out.innerHTML='<div class="answer">Ask is not switched on for this site yet. Search still works.</div>';return}}
+  const r=await smartSearch(q,terms?Sem.tok(terms):null),rs=r.docs.slice(0,8);
   if(!rs.length){out.innerHTML='<div class="answer">The manual does not cover that yet.</div>';return}
-  let ctx="";rs.forEach(([d],i)=>{ctx+="["+(i+1)+"] ("+E[d.ei].title+": "+d.s.h+")\n"+d.s.text.slice(0,3500)+"\n\n"});
-  const prompt="You are helping a veterinary student look things up in her own reference manual. Answer the question using ONLY the excerpts below. If they do not contain the answer, say the manual does not cover it yet. Be direct and organized with short bullets when listing, and cite excerpt numbers in square brackets.\n\nExcerpts:\n"+ctx+"Question: "+q;
+  out.innerHTML='<div class="answer">Writing the answer...</div>';
   try{
-    const r=await sample(prompt,{modelTier:"default",cache:false,onText:({text})=>{out.innerHTML='<div class="answer"></div>';out.firstChild.textContent=text}});
-    out.innerHTML='<div class="answer"></div><div style="margin-top:8px"></div>';
-    out.querySelector(".answer").textContent=r.text;
-    const sr=out.lastChild;
-    rs.forEach(([d],i)=>{const e=E[d.ei];sr.insertAdjacentHTML("beforeend",'<a class="res" style="padding:6px 10px;margin-bottom:6px" href="#/'+e.id+'/'+d.s.id+'"><b>['+(i+1)+']</b> '+esc(e.title)+' <span class="hint">'+esc(d.s.h)+"</span></a>")});
-  }catch(e){out.innerHTML='<div class="answer"></div>';out.firstChild.textContent=(e&&e.code==="rate_limited")?"Too many questions at once. Wait a moment and try again.":"Asking is not available right now."}
+    const j=await post({mode:"answer",question:q,excerpts:rs.map(d=>({title:E[d.ei].title+": "+d.s.h,text:d.s.text}))});
+    const ans=esc(j.answer).replace(/\[(\d{1,2})\]/g,(m,n)=>{const d=rs[+n-1];return d?'<a href="#/'+E[d.ei].id+'/'+d.s.id+'">['+n+']</a>':m});
+    out.innerHTML='<div class="answer">'+ans+'</div><div class="hint" style="margin:12px 0 6px">Sources used</div>';
+    rs.forEach((d,i)=>{const e=E[d.ei];out.insertAdjacentHTML("beforeend",'<a class="res" style="padding:6px 10px;margin-bottom:6px" href="#/'+e.id+'/'+d.s.id+'"><b>['+(i+1)+']</b> '+esc(e.title.replace(/:.*$/,""))+' <span class="hint">'+esc(d.s.h)+"</span></a>")});
+  }catch(e){out.innerHTML='<div class="answer"></div>';out.firstChild.textContent=e.status===429?"Too many questions at once. Wait a moment and try again.":e.status===404?"Ask is not switched on for this site yet. Search still works.":"The answer service did not respond. Try again in a moment."}
 }
 $("#go").onclick=()=>{const q=$("#q").value.trim();if(q)location.hash="#/search/"+encodeURIComponent(q)};
 $("#q").addEventListener("keydown",e=>{if(e.key==="Enter")$("#go").click()});
 $("#home").onclick=()=>{location.hash="#/"};
-$("#asktoggle").onclick=()=>{askOn=!askOn;$("#asktoggle").textContent=askOn?"Hide Ask":"Ask";route()};
-window.addEventListener("hashchange",route);
+$("#asktoggle").onclick=()=>{location.hash="#/ask"};
+const navSet=o=>{document.body.classList.toggle("nav-open",o);$("#menu").setAttribute("aria-expanded",o)};
+$("#menu").onclick=()=>navSet(!document.body.classList.contains("nav-open"));
+$("#ov").onclick=()=>navSet(false);
+$("#toc").addEventListener("click",e=>{if(e.target.closest(".el a"))navSet(false)});
+window.addEventListener("hashchange",()=>{navSet(false);route()});
 (async()=>{
   try{M=await(await fetch("manual.json")).json();TITLES=M.srcTitles||{}}catch(e){$("#main").innerHTML='<div class="box">Could not load the manual.</div>';return}
-  M.chapters.forEach(c=>c.entries.forEach(e=>{E.push(e);byId[e.id]=e}));
+  M.chapters.forEach(c=>c.entries.forEach(e=>{e.spn=normSp(e.species);E.push(e);byId[e.id]=e}));
   buildIndex();route();
-  try{if(window.claude&&window.claude.use){const s=await window.claude.use("sample");if(s){sample=s;$("#asktoggle").style.display=""}}}catch(e){}
 })();
 })();
 </script>
