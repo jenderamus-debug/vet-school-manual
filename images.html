@@ -51,8 +51,8 @@ mark{background:#ecc6d0;color:inherit;border-radius:3px;padding:0 2px}
 </header>
 <main>
 <div class="panel">
-<div class="row"><input id="q" type="search" enterkeyhint="search" placeholder="Words in or about the image (try: trichuris, PDA radiograph, epistaxis, Jackson-Pratt)" autocomplete="off"><button class="btn dark" id="go">Search</button></div>
-<div class="row" style="margin-top:8px"><select id="cls"><option value="">All classes</option></select><label class="hint"><input type="checkbox" id="ocronly"> only images with readable text</label></div>
+<div class="row"><input id="q" type="search" enterkeyhint="search" placeholder="Topic or words in the image (try: lymphoma, trichuris, PDA radiograph, epistaxis)" autocomplete="off"><button class="btn dark" id="go">Search</button></div>
+<div class="row" style="margin-top:8px"><select id="cls"><option value="">All classes</option></select><label class="hint"><input type="checkbox" id="photos"> photos and diagrams only (hide text slides)</label></div>
 <input type="file" id="file" accept="image/*" hidden>
 <div id="drop"><div id="dtext">Drop, paste or <button class="btn line" id="pick">choose a picture</button> to find it in the library</div>
 <div class="hint" style="margin-top:4px">Matches are by overall look. For a cropped screenshot, use "Read the text" and it searches the words in your picture.</div></div>
@@ -67,7 +67,7 @@ mark{background:#ecc6d0;color:inherit;border-radius:3px;padding:0 2px}
 (()=>{
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let IDX=[],ROWS=[],hits=[],shown=0,PER=60,curQ=[],io=null,lastMode="";
+let IDX=[],ROWS=[],CTX=[],hits=[],shown=0,PER=60,curQ=[],io=null,lastMode="";
 const STOP=new Set("a an and are as at be by for from in is it of on or that the to with this".split(" "));
 const tok=s=>(s.toLowerCase().match(/[a-z0-9]+/g)||[]).filter(w=>!STOP.has(w));
 const _PK={},_CK={},_UR={};
@@ -88,18 +88,19 @@ function hl(t,qt){
 async function textSearch(q,rank){
   let ex=new Map();try{await Sem.load();ex=Sem.expand(q)}catch(e){}
   const qt=tok(q);if(!qt.length)return{hits:[],qt:[]};
-  const cls=$("#cls").value,only=$("#ocronly").checked;
+  const cls=$("#cls").value,ph=$("#photos").checked;
   const groups=qt.map(w=>[[w,1]]);
   ex.forEach((wt,t)=>groups.push([[t,wt]]));
   const out=[];
   ROWS.forEach((r,i)=>{
-    const m=IDX[r[0]];if(cls&&m.class!==cls)return;if(only&&!r[5])return;
-    const cap=r[4].toLowerCase(),oc=r[5].toLowerCase(),ti=m.title.toLowerCase();
+    const m=IDX[r[0]];if(cls&&m.class!==cls)return;if(ph&&r[5].length>110)return;
+    const cap=r[4].toLowerCase(),oc=r[5].toLowerCase(),ti=m.title.toLowerCase(),cx=" "+(CTX[r[7]]||"");
     let sc=0,matched=0,need=qt.length;
     groups.forEach((g,gi)=>{
       const [w,wt]=g[0];let s=0;
       const rx=new RegExp("\\b"+w.replace(/[^a-z0-9]/g,""));
       if(rx.test(cap))s+=2.2;if(rx.test(oc))s+=1.6;if(rx.test(ti))s+=1;
+      const wk=w.replace(/[^a-z0-9]/g,"");const ci=cx.indexOf(" "+wk);if(ci>=0){const e=cx.indexOf(" ",ci+1);const word=cx.slice(ci+1,e<0?undefined:e);s+=word.endsWith("+")?2:1.2;if(oc.length<40)s+=.3}
       if(s){sc+=s*wt;if(gi<qt.length)matched++}
     });
     if(matched===0&&sc===0)return;
@@ -206,7 +207,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#lb").style.displ
 $("#go").onclick=()=>run(false);
 $("#q").addEventListener("keydown",e=>{if(e.key==="Enter")run(false)});
 $("#cls").onchange=()=>{if(lastMode==="pic"&&lastImg){const ms=matchPicture(lastImg);hits=ms.map(x=>x[0]);hits._d=Object.fromEntries(ms);$("#res").innerHTML="";shown=0;more()}else run(false)};
-$("#ocronly").onchange=()=>run(false);
+$("#photos").onchange=()=>run(false);
 $("#more").onclick=more;
 $("#pick").onclick=()=>$("#file").click();
 $("#file").onchange=e=>{if(e.target.files[0])showPicture(e.target.files[0])};
@@ -222,8 +223,8 @@ document.addEventListener("paste",e=>{const it=[...(e.clipboardData||{}).items||
     try{const u=await imgUrl(m.id,r[1]);const im=new Image();im.onload=()=>{box.innerHTML="";box.appendChild(im)};im.src=u}catch(x){box.textContent="Image unavailable"}
   }),{rootMargin:"500px"});
   try{
-    const [a,b]=await Promise.all([fetch("data/index.json").then(r=>r.json()),fetch("data/images.json").then(r=>r.json())]);
-    IDX=a;ROWS=b.rows;
+    const [a,b,c]=await Promise.all([fetch("data/index.json").then(r=>r.json()),fetch("data/images.json").then(r=>r.json()),fetch("data/imgctx.json").then(r=>r.json())]);
+    IDX=a;ROWS=b.rows;CTX=c;
     [...new Set(IDX.map(m=>m.class))].forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;$("#cls").appendChild(o)});
     $("#status").textContent=ROWS.length.toLocaleString()+" images in the library.";
     const q=new URLSearchParams(location.search).get("q");if(q){$("#q").value=q;run(false)}
