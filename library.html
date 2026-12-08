@@ -73,6 +73,10 @@ mark{background:#ecc6d0;color:inherit;border-radius:3px;padding:0 2px}
 .imgs{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
 .imgs img{max-width:100%;max-height:420px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:zoom-in}
 .glabel{font-weight:700;color:var(--maroon)}
+.pdfpg img{max-height:none;width:100%;max-width:880px;cursor:zoom-in}
+details.txt{margin-top:8px}details.txt summary{cursor:pointer;font-size:13.5px;color:var(--maroon);font-weight:600}
+.pdfbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.cl a{display:block;padding:4px 0}
 details.cd{border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:8px;padding:8px 12px}
 details.cd>summary{cursor:pointer;font-weight:700;color:var(--maroon-d)}
 details.cd .back{margin-top:8px}
@@ -285,7 +289,7 @@ function namesOf(d,c){
   if(c[1]===0){const p=d.pages[c[2]-1];return p?p.imgs:[]}
   const cd=d.cards[c[2]];return cd?[...(cd.f+cd.b).matchAll(/img\/([\w.\-]+)/g)].map(m=>m[1]):[];
 }
-function kindLabel(c){const m=IDX[c[0]];if(m.guide)return["Study guide","guide"];return c[1]===0?["Slide notes","pg"]:["Anki card","card"]}
+function kindLabel(c){const m=IDX[c[0]];if(m.pdf)return["Course notes","guide"];if(m.guide)return["Study guide","guide"];return c[1]===0?["Slide notes","pg"]:["Anki card","card"]}
 function imgsOf(d,c){
   let names;
   if(c[1]===0){const p=d.pages[c[2]-1];names=p?p.imgs:[]}
@@ -326,12 +330,17 @@ $("#side").addEventListener("click",e=>{
 });
 
 /* ---------- views ---------- */
+function notesHome(){
+  const cl=[...new Set(IDX.filter(m=>m.pdf).map(m=>m.class))];
+  if(!cl.length)return "";
+  return `<details class="gdocs" open><summary>Course notes (full PDFs, by chapter)</summary>${cl.map(c=>{const it=IDX.map((x,j)=>[x,j]).filter(([x])=>x.pdf&&x.class===c);return `<div class="gg cl"><b>${esc(c)}</b> <a style="display:inline;margin-left:8px" href="notes/${encodeURI(it[0][0].pdfFile)}" target="_blank" rel="noopener">Full PDF</a>${it.map(([x])=>`<a href="#${x.id}">${esc(x.title)} <span class="hint">(${x.nPages} pages)</span></a>`).join("")}</div>`}).join("")}</details>`;
+}
 function home(){
   curLect=null;location.hash="";side();
-  const vis=IDX.filter(m=>m.guide||m.nCards);const pages=vis.filter(m=>m.guide).reduce((a,m)=>a+m.nPages,0),cards=vis.reduce((a,m)=>a+m.nCards,0);
+  const vis=IDX.filter(m=>m.guide||m.nCards);const pages=vis.filter(m=>m.guide&&!m.pdf).reduce((a,m)=>a+m.nPages,0),cards=vis.reduce((a,m)=>a+m.nCards,0);
   $("#main").innerHTML=`<div class="card home"><h2>Your notes, in one place</h2>
   <div><span class="stat"><b>${vis.length}</b><br>Anki decks and study guides</span><span class="stat"><b>${pages.toLocaleString()}</b><br>study guide sections</span><span class="stat"><b>${cards.toLocaleString()}</b><br>Anki cards</span></div>
-  <p class="hint">Every Anki card and study guide is searchable above.</p><details class="gdocs"><summary>Full study guides in Google Docs</summary><div class="gg"><b>Small animal Dx &amp; Tx</b> <a href="https://docs.google.com/document/d/112FZH4TuXa-4z2Cv2LAzNytoykb5mZqx_acKPcWWvNg/edit" target="_blank" rel="noopener">SA Dx &amp; Tx</a></div><div class="gg"><b>Large animal Dx &amp; Tx</b> <a href="https://docs.google.com/document/d/1EYLYunyQ7CIKWgFVootUmjDoH2fvvL_PCkiAAWs8_OM/edit" target="_blank" rel="noopener">LA Dx &amp; Tx</a></div><div class="gg"><b>Surgery</b> <a href="https://docs.google.com/document/d/1bWZ5jwx-xCjns1uwRFfi5pGc_7_gufqJ7T9Z20JGsBI/edit" target="_blank" rel="noopener">Exam overview outline</a> &middot; <a href="https://docs.google.com/document/d/1-wY5_pChkprhwmcdYqP1TgtG12BIkxUSiIQ0w6G5caM/edit" target="_blank" rel="noopener">Study guide (middle)</a> &middot; <a href="https://docs.google.com/document/d/11AfxLpBtWqu2puTG8nVGjSLIV8xoP53Sb7qql24vqnY/edit" target="_blank" rel="noopener">Study guide (detailed)</a> &middot; <a href="https://docs.google.com/document/d/1d7IHjenSeitPuLYZheuWmVAUDrdqQPh-labJAJWa6_c/edit" target="_blank" rel="noopener">Study guide (detailed, broken up)</a> &middot; <a href="https://docs.google.com/document/d/1CuITYADYd7OzT4mk3YUibJgCGKXEZob8XoHacpyx_pU/edit" target="_blank" rel="noopener">Study guide (original)</a></div><div class="gg"><b>Anesthesia</b> <a href="https://docs.google.com/document/d/1dDMFPiafrdLM2ZA8QxfZEqWmEmEYIwIiIVJx_RHW-UA/edit" target="_blank" rel="noopener">Anesthesia review</a></div><div class="gg"><b>Clinical pathology</b> <a href="https://docs.google.com/document/d/1iOeeqikVbjnOXYCSVCDLRFN0EpTBYns7xqU5kB1lPUM/edit" target="_blank" rel="noopener">Clin path review</a></div><div class="gg"><b>Diagnostic imaging</b> <a href="https://docs.google.com/document/d/1AK18vusRg_hfK1euMsO7zL4JzwRYxUcBAzWKhLpRsP4/edit" target="_blank" rel="noopener">Master guide</a></div><div class="gg"><b>Organ dysfunction (AOD)</b> <a href="https://docs.google.com/document/d/1W7nqTV9c4q2ZR9vSYVwY-TJnns8PCclykgR4zUOkLeg/edit" target="_blank" rel="noopener">AOD mega chart</a></div><div class="gg"><b>Pharmacology</b> <a href="https://docs.google.com/document/d/1KEKICiG7ZKm-jeN3itHDXUU4071VHCSTvkTpeQwmQTU/edit" target="_blank" rel="noopener">Pharm mega chart</a> &middot; <a href="https://docs.google.com/document/d/14COVQCU3D4-bjPf9xOUu8QH1aDXXYKZaEmQcEuORerg/edit" target="_blank" rel="noopener">Drugs mega chart</a></div></details><p class="hint">Use the filters (the menu button on a phone) to narrow by large or small animal, topic or class, or open a lecture from the list. Click an image to enlarge it.</p></div>`;
+  <p class="hint">Every Anki card and study guide is searchable above.</p>${notesHome()}<details class="gdocs"><summary>Full study guides in Google Docs</summary><div class="gg"><b>Small animal Dx &amp; Tx</b> <a href="https://docs.google.com/document/d/112FZH4TuXa-4z2Cv2LAzNytoykb5mZqx_acKPcWWvNg/edit" target="_blank" rel="noopener">SA Dx &amp; Tx</a></div><div class="gg"><b>Large animal Dx &amp; Tx</b> <a href="https://docs.google.com/document/d/1EYLYunyQ7CIKWgFVootUmjDoH2fvvL_PCkiAAWs8_OM/edit" target="_blank" rel="noopener">LA Dx &amp; Tx</a></div><div class="gg"><b>Surgery</b> <a href="https://docs.google.com/document/d/1bWZ5jwx-xCjns1uwRFfi5pGc_7_gufqJ7T9Z20JGsBI/edit" target="_blank" rel="noopener">Exam overview outline</a> &middot; <a href="https://docs.google.com/document/d/1-wY5_pChkprhwmcdYqP1TgtG12BIkxUSiIQ0w6G5caM/edit" target="_blank" rel="noopener">Study guide (middle)</a> &middot; <a href="https://docs.google.com/document/d/11AfxLpBtWqu2puTG8nVGjSLIV8xoP53Sb7qql24vqnY/edit" target="_blank" rel="noopener">Study guide (detailed)</a> &middot; <a href="https://docs.google.com/document/d/1d7IHjenSeitPuLYZheuWmVAUDrdqQPh-labJAJWa6_c/edit" target="_blank" rel="noopener">Study guide (detailed, broken up)</a> &middot; <a href="https://docs.google.com/document/d/1CuITYADYd7OzT4mk3YUibJgCGKXEZob8XoHacpyx_pU/edit" target="_blank" rel="noopener">Study guide (original)</a></div><div class="gg"><b>Anesthesia</b> <a href="https://docs.google.com/document/d/1dDMFPiafrdLM2ZA8QxfZEqWmEmEYIwIiIVJx_RHW-UA/edit" target="_blank" rel="noopener">Anesthesia review</a></div><div class="gg"><b>Clinical pathology</b> <a href="https://docs.google.com/document/d/1iOeeqikVbjnOXYCSVCDLRFN0EpTBYns7xqU5kB1lPUM/edit" target="_blank" rel="noopener">Clin path review</a></div><div class="gg"><b>Diagnostic imaging</b> <a href="https://docs.google.com/document/d/1AK18vusRg_hfK1euMsO7zL4JzwRYxUcBAzWKhLpRsP4/edit" target="_blank" rel="noopener">Master guide</a></div><div class="gg"><b>Organ dysfunction (AOD)</b> <a href="https://docs.google.com/document/d/1W7nqTV9c4q2ZR9vSYVwY-TJnns8PCclykgR4zUOkLeg/edit" target="_blank" rel="noopener">AOD mega chart</a></div><div class="gg"><b>Pharmacology</b> <a href="https://docs.google.com/document/d/1KEKICiG7ZKm-jeN3itHDXUU4071VHCSTvkTpeQwmQTU/edit" target="_blank" rel="noopener">Pharm mega chart</a> &middot; <a href="https://docs.google.com/document/d/14COVQCU3D4-bjPf9xOUu8QH1aDXXYKZaEmQcEuORerg/edit" target="_blank" rel="noopener">Drugs mega chart</a></div></details><p class="hint">Use the filters (the menu button on a phone) to narrow by large or small animal, topic or class, or open a lecture from the list. Click an image to enlarge it.</p></div>`;
   $("#main").insertAdjacentHTML("afterbegin",'<div class="card" style="display:flex;gap:8px;flex-wrap:wrap"><input id="hq" style="flex:1;min-width:200px;padding:10px 12px;border-radius:8px;border:2px solid var(--pink);font:inherit" placeholder="Ask a question, for example: what are the complications of equine castration?"><button class="btn dark" id="hgo">Ask</button></div>');
   if(matchMedia("(max-width:600px)").matches)$("#hq").placeholder="Ask a question";const go=()=>{const v=$("#hq").value.trim();askPage(v)};$("#hgo").addEventListener("click",go);$("#hq").addEventListener("keydown",e=>{if(e.key==="Enter")go()});
 }
@@ -364,6 +373,10 @@ async function doSearch(){
     io.observe(div);div._c=c;div._m=m;
   });
 }
+function pdfBar(m){
+  const sib=IDX.map((x,j)=>[x,j]).filter(([x])=>x.pdf&&x.class===m.class);
+  return `<div class="pdfbar"><a class="btn dark" style="text-decoration:none" href="notes/${encodeURI(m.pdfFile)}#page=${m.pdfStart}" target="_blank" rel="noopener">Open original PDF at this chapter</a><a class="btn" style="text-decoration:none" href="notes/${encodeURI(m.pdfFile)}" download>Download full PDF</a></div><details class="gdocs"><summary>All chapters in ${esc(m.class)}</summary><div class="gg cl">${sib.map(([x,j])=>`<a href="#${x.id}"${j===curLect.i?' style="font-weight:700"':""}>${esc(x.title)}</a>`).join("")}</div></details>`;
+}
 async function openLect(i,target,tab){
   const m=IDX[i];curLect={i,scope:false};location.hash=m.id;side();
   $("#main").innerHTML='<div class="empty">Opening...</div>';
@@ -372,7 +385,7 @@ async function openLect(i,target,tab){
   let mode=tab||(m.guide?"pages":"cards");
   const nm=m.guide?"Study guide":"Slides and notes";
   $("#main").innerHTML=`<div class="card lh"><h2>${esc(m.title)}</h2><div class="tagrow">${[...new Set([m.class,m.species,...m.tags].filter(Boolean))].map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
-   <div class="tabs">${hasP&&m.guide?`<button data-t="pages" class="${mode==="pages"?"on":""}">${nm} (${d.pages.length})</button>`:""}${hasC?`<button data-t="cards" class="${mode==="cards"?"on":""}">Anki cards (${d.cards.length})</button>`:""}<button data-t="find" class="">Search only this lecture</button></div></div><div id="body"></div>`;
+   ${m.pdf?pdfBar(m):""}<div class="tabs">${hasP&&m.guide?`<button data-t="pages" class="${mode==="pages"?"on":""}">${nm} (${d.pages.length})</button>`:""}${hasC?`<button data-t="cards" class="${mode==="cards"?"on":""}">Anki cards (${d.cards.length})</button>`:""}<button data-t="find" class="">Search only this lecture</button></div></div><div id="body"></div>`;
   $(".tabs").addEventListener("click",e=>{
     const b=e.target.closest("button");if(!b)return;
     if(b.dataset.t==="find"){curLect.scope=true;const q=$("#q").value.trim();if(q)doSearchScoped();else{$("#q").focus();$("#q").placeholder="Search inside this lecture..."}return}
@@ -402,6 +415,7 @@ function tidy(t){
 }
 function pageHtml(p,guide,d){
   const im=p.imgs.filter(n=>d._u&&d._u[n]).map(n=>`<img loading="lazy" src="${d._u[n]}" alt="">`).join("");
+  if(p.pdf){const im2=p.imgs.filter(n=>d._u&&d._u[n]).map(n=>`<img loading="lazy" src="${d._u[n]}" alt="${esc(p.slide)}: page image of the lecture notes">`).join("");return `<div class="card pg" id="pg${p.n}"><div class="lab">${esc(p.slide)}</div><div class="imgs pdfpg">${im2}</div>${p.notes?`<details class="txt"><summary>Text version of this page</summary><div class="stext">${esc(p.notes)}</div></details>`:""}</div>`}
   if(guide)return `<div class="card pg" id="pg${p.n}"><div class="glabel">${esc(p.slide)}</div><div class="stext">${esc(p.notes)}</div></div>`;
   return `<div class="card pg" id="pg${p.n}"><div class="lab">Slide ${p.n}</div>${p.slide?`<div class="stext">${esc(tidy(p.slide))}</div>`:""}${p.notes?`<div class="ntext">${esc(tidy(p.notes))}</div>`:""}${im?`<div class="imgs">${im}</div>`:""}</div>`;
 }
