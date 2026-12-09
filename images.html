@@ -45,11 +45,15 @@ mark{background:#ecc6d0;color:inherit;border-radius:3px;padding:0 2px}
 #lb .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 @media(max-width:700px){header h1{font-size:16px}.nl{padding:5px 9px;font-size:13px}.grid{grid-template-columns:repeat(2,1fr);gap:8px}.tile .im{height:110px}main{padding:10px 10px 50px}.panel{padding:12px}#drop img{max-width:100%;display:block;margin:0 auto 8px}}
 </style>
+<meta name="theme-color" content="#6b1530">
+<link rel="stylesheet" href="ui.css">
 </head>
 <body>
-<header>
-<h1>DVM Notebook<span style="font-size:.75em;font-weight:400;opacity:.85;margin-left:6px">Image search</span></h1>
-<div class="hl"><a class="nl" href="library.html">Cards &amp; Guides</a><a class="nl" href="index.html">Chapters</a></div>
+<header class="nomenu">
+<div class="hrow">
+<h1><a href="index.html" style="color:#fff;text-decoration:none">DVM Notebook</a></h1>
+<nav class="pnav" aria-label="Sections"><a href="index.html">Chapters</a><a href="library.html">Cards &amp; Guides</a><a href="images.html" class="cur" aria-current="page">Images</a></nav>
+</div>
 </header>
 <main>
 <div class="panel">
@@ -234,5 +238,6 @@ document.addEventListener("paste",e=>{const it=[...(e.clipboardData||{}).items||
 })();
 })();
 </script>
+<script src="ui.js"></script>
 </body>
 </html>
