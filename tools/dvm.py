@@ -281,7 +281,8 @@ def integrate(new_entries=(), remove_ids=(), chapter=None, after=None, write=Tru
     except Exception:
         pass
     for e in new_entries:
-        for s in e["src"]:
+        src = e["src"].split(",") if isinstance(e["src"], str) else e["src"]
+        for s in (x.strip() for x in src):
             if s not in M["srcTitles"] and s in idx:
                 M["srcTitles"][s] = idx[s]
     rows = []
