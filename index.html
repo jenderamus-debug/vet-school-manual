@@ -62,6 +62,9 @@ figcaption{font-size:13.5px;color:var(--muted);margin-top:4px;font-family:-apple
 .pn a{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:var(--maroon-d);font-weight:600}
 .pn a small{display:block;color:var(--muted);font-weight:400}
 .xl{font-weight:600}
+a.ovl{color:var(--maroon-d);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}a.ovl:hover{color:var(--maroon);background:var(--pink-l);border-radius:3px}
+a.bk{float:right;font-size:12.5px;font-weight:400;color:var(--muted);text-decoration:none;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;margin-top:8px}a.bk:hover{color:var(--maroon)}
+.sa{font-size:13.5px;margin:-6px 0 12px;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 mark{background:#ecc6d0;border-radius:3px;padding:0 2px}
 .res{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:10px;cursor:pointer;display:block;text-decoration:none;color:inherit}
 .res:hover{border-color:var(--maroon)}
@@ -251,18 +254,66 @@ function home(){
   $("#main").innerHTML=h;window.scrollTo(0,0);
   if(matchMedia("(max-width:600px)").matches)$("#hq").placeholder="Ask a question";const go=()=>{const v=$("#hq").value.trim();if(v)location.hash="#/ask/"+encodeURIComponent(v)};$("#hgo").onclick=go;$("#hq").addEventListener("keydown",e=>{if(e.key==="Enter")go()});
 }
+
+/* category overview: clickable names, category labels */
+const OVSTOP=new Set("and or of the in with from by for to a an disease diseases other".split(" "));
+const isOv=e=>e.secs.length>1&&/at a glance$/i.test(e.secs[0].h);
+function ovToks(s){return(s.toLowerCase().replace(/\([^)]*\)/g," ").match(/[a-z0-9]+/g)||[]).filter(w=>w.length>2&&!OVSTOP.has(w)).map(stem)}
+function bestSec(e,name){
+  const base=name.replace(/\([^)]*\)/g," ").replace(/\s+/g," ").trim().toLowerCase();
+  const tk=ovToks(name);if(!tk.length)return null;
+  let best=null,bs=0;
+  e.secs.forEach((s,i)=>{if(i===0||/^most-tested/i.test(s.h))return;
+    if(!s._lt){s._lt=s.text.toLowerCase();s._lh=s.h.toLowerCase();s._ht=new Set(toks(s.h).map(stem));s._tt=new Set(toks(s.text).map(stem))}
+    let sc=0;tk.forEach(w=>{if(s._ht.has(w))sc+=3;if(s._tt.has(w))sc+=1});sc/=tk.length;
+    if(base.length>3){if(s._lh.includes(base))sc+=4;if(s._lt.includes(base))sc+=2}
+    if(sc>bs){bs=sc;best=s}
+  });
+  return bs>=1?best:null;
+}
+function ovCats(e){
+  if(e._cats)return e._cats;
+  const map={};e._cats=map;if(!isOv(e))return map;
+  const d=new DOMParser().parseFromString(e.secs[0].html,"text/html");
+  d.querySelectorAll("li").forEach(li=>{const sub=li.querySelector("ul");if(!sub)return;
+    const lab=(li.querySelector("b")||li).textContent.trim();
+    sub.querySelectorAll("li").forEach(x=>{const b=bestSec(e,x.textContent.trim());if(b&&!map[b.id])map[b.id]=lab})});
+  return map;
+}
+function wireOverview(e,id){
+  if(!isOv(e))return;
+  const hs=[...document.querySelectorAll("article h2")];if(hs.length<2)return;
+  let n=hs[0].nextElementSibling;
+  while(n&&n.tagName!=="H2"){
+    n.querySelectorAll&&n.querySelectorAll("li").forEach(li=>{
+      if(li.querySelector("ul"))return;
+      const t=li.textContent.trim();if(/^names only/i.test(t))return;
+      const b=bestSec(e,t);if(!b)return;
+      li.innerHTML='<a class="ovl" href="#/'+id+'/'+b.id+'" data-s="'+b.id+'">'+li.innerHTML.trim()+'</a>';
+    });
+    n=n.nextElementSibling;
+  }
+  hs.slice(1).forEach(h=>{const a=document.createElement("a");a.className="bk";a.href="#";a.textContent="Back to categories";a.onclick=ev=>{ev.preventDefault();hs[0].scrollIntoView()};h.insertBefore(a,h.firstChild)});
+  document.querySelectorAll("a.ovl").forEach(a=>a.onclick=ev=>{ev.preventDefault();const el=document.getElementById(a.dataset.s);if(el)el.scrollIntoView()});
+}
+function seeAlso(id){
+  let o=null,lab="";
+  if(id.startsWith("x-")&&byId[id.slice(2)]){o=byId[id.slice(2)];lab="Full entry in the Pathology chapter"}
+  else if(byId["x-"+id]){o=byId["x-"+id];const c=M.chapters.find(c=>c.entries.includes(o));lab="Also in the "+(c?c.title:"body system")+" chapter"}
+  return o?'<div class="sa">See also: <a href="#/'+o.id+'">'+esc(lab)+'</a></div>':"";
+}
 function entry(id,secId){
   const e=byId[id];if(!e)return home();
   const ei=E.indexOf(e);toc(id);
   const sibs=M.chapters.find(c=>c.entries.includes(e)).entries;const k=sibs.indexOf(e);
   const pv=sibs[k-1],nx=sibs[k+1];
   let h='<article><div class="tags">'+tagList(e).map(s=>'<span class="tag">'+s+'</span>').join("")+'</div><h1>'+esc(e.title)+'</h1><div class="srcline">Source: '+e.src.split(",").map(function(s,i){s=s.trim();return '<a href="library.html#'+s+'">'+(i==0?'original lecture notes, slides and cards':(TITLES[s]||'source '+(i+1)))+'</a>'}).join(' &middot; ')+'</div>';
-  h+='<details class="otp"'+(innerWidth>860?' open':'')+'><summary>On this page</summary><div style="margin-top:6px">';
+  h+=seeAlso(id);h+='<details class="otp"'+(innerWidth>860?' open':'')+'><summary>On this page</summary><div style="margin-top:6px">';
   e.secs.forEach(s=>{h+='<a href="#/'+id+'/'+s.id+'">'+esc(s.h)+'</a>';s.subs.forEach(x=>h+='<a href="#/'+id+'/'+x[0]+'" style="font-weight:400;font-size:13px">'+esc(x[1].replace(/:.*$/,""))+'</a>')});
   h+="</div></details>";
   e.secs.forEach(s=>{h+='<h2 id="'+s.id+'">'+esc(s.h)+"</h2>"+s.html});
   h+='<div class="pn">'+(pv?'<a href="#/'+pv.id+'"><small>Previous</small>'+esc(pv.title.replace(/:.*$/,""))+"</a>":"<span></span>")+(nx?'<a href="#/'+nx.id+'" style="text-align:right"><small>Next</small>'+esc(nx.title.replace(/:.*$/,""))+"</a>":"<span></span>")+"</div></article>";
-  $("#main").innerHTML=h;watchFigs();
+  $("#main").innerHTML=h;wireOverview(e,id);watchFigs();
   if(secId){const el=document.getElementById(secId);if(el)setTimeout(()=>el.scrollIntoView(),50)}else window.scrollTo(0,0);
 }
 function fmtAns(t){const L=esc(t).split(/\n+/).map(s=>s.trim()).filter(Boolean);let h="",ul=false;L.forEach(s=>{const m=s.match(/^(?:[*\-\u2022]|\d+[.)])\s+(.*)$/);if(m){if(!ul){h+="<ul>";ul=true}h+="<li>"+m[1]+"</li>"}else{if(ul){h+="</ul>";ul=false}h+="<p>"+s+"</p>"}});if(ul)h+="</ul>";return h}
