@@ -333,7 +333,7 @@ $("#side").addEventListener("click",e=>{
 function notesHome(){
   const cl=[...new Set(IDX.filter(m=>m.pdf).map(m=>m.class))];
   if(!cl.length)return "";
-  return `<details class="gdocs" open><summary>Course notes (full PDFs, by chapter)</summary><div class="gg cl"><b>Pathology study sheet</b> <a style="display:inline;margin-left:8px" href="notes/Pathology-Semester-Study-Sheet.pdf" target="_blank" rel="noopener">Open PDF (322 pages)</a></div>${cl.map(c=>{const it=IDX.map((x,j)=>[x,j]).filter(([x])=>x.pdf&&x.class===c);return `<div class="gg cl"><b>${esc(c)}</b> <a style="display:inline;margin-left:8px" href="notes/${encodeURI(it[0][0].pdfFile)}" target="_blank" rel="noopener">Full PDF</a>${it.map(([x])=>`<a href="#${x.id}">${esc(x.title)} <span class="hint">(${x.nPages} pages)</span></a>`).join("")}</div>`}).join("")}</details>`;
+  return `<details class="gdocs" open><summary>Course notes (full PDFs, by chapter)</summary><div class="gg cl"><b>Pathology study sheet</b> <a style="display:inline;margin-left:8px" href="notes/Pathology-Semester-Study-Sheet.pdf" target="_blank" rel="noopener">Open PDF (329 pages)</a></div>${cl.map(c=>{const it=IDX.map((x,j)=>[x,j]).filter(([x])=>x.pdf&&x.class===c);return `<div class="gg cl"><b>${esc(c)}</b> <a style="display:inline;margin-left:8px" href="notes/${encodeURI(it[0][0].pdfFile)}" target="_blank" rel="noopener">Full PDF</a>${it.map(([x])=>`<a href="#${x.id}">${esc(x.title)} <span class="hint">(${x.nPages} pages)</span></a>`).join("")}</div>`}).join("")}</details>`;
 }
 function home(){
   curLect=null;location.hash="";side();
