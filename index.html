@@ -126,7 +126,7 @@ article,main,.cc{overflow-wrap:break-word}
 <meta name="theme-color" content="#6b1530">
 <link rel="stylesheet" href="ui.css">
 </head>
-<body>
+<body class="ch">
 <header>
 <div class="hrow">
 <button id="menu" aria-label="Open chapters" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -246,16 +246,17 @@ function toc(cur){
   $("#toc").querySelectorAll("details.chd").forEach(d=>d.addEventListener("toggle",()=>{if(d.open)openCh.add(d.dataset.c);else openCh.delete(d.dataset.c)}));
   $("#toc").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{species=b.dataset.sp||null;route()});
 }
+const chNum=c=>M.chapters.indexOf(c)+1;
+const spText=e=>tagList(e).join(" · ");
 function home(){
   toc(null);
-  let h='<div class="box hero"><h1>DVM Notebook</h1><p class="hint">Lectures, cards and guides rewritten into one reference by body system. Pick a chapter, filter by species, or search.</p><div class="hask"><input id="hq" placeholder="Ask a question, for example: when do I start pimobendan?"><button class="btn dark" id="hgo">Ask</button></div></div>';
-  h+='<div class="ctiles">';
+  let h='<div class="box hero"><h1>DVM Notebook</h1><p class="hint">Lectures, cards and guides rewritten into one reference by body system.</p><div class="hask"><input id="hq" placeholder="Ask a question, for example: when do I start pimobendan?"><button class="btn dark" id="hgo">Ask</button></div></div>';
+  h+='<div class="box contents"><h2 class="kicker">Contents'+(species?' <span class="hint">('+esc(species)+' only, <a href="#" id="clrsp">show all</a>)</span>':'')+'</h2><ol class="toc-list">';
   M.chapters.forEach(c=>{
     const n=c.entries.filter(e=>filterSp(E.indexOf(e))).length;if(!n)return;
-    h+='<a class="ctile" href="#/ch/'+c.id+'"><span class="tt">'+esc(c.title)+'</span><span class="tn">'+n+(n==1?' entry':' entries')+'</span></a>';
+    h+='<li><a href="#/ch/'+c.id+'"><span class="no">'+chNum(c)+'</span><span class="tt">'+esc(c.title)+'</span><span class="lead"></span><span class="tn">'+n+'</span></a></li>';
   });
-  h+='</div>';
-  if(species)h='<div class="hint" style="margin:0 2px 10px">Showing '+esc(species)+' entries. <a href="#" id="clrsp">Show all species</a></div>'+h;
+  h+='</ol></div>';
   $("#main").innerHTML=h;window.scrollTo(0,0);
   const cl=$("#clrsp");if(cl)cl.onclick=ev=>{ev.preventDefault();species=null;route()};
   if(matchMedia("(max-width:600px)").matches)$("#hq").placeholder="Ask a question";const go=()=>{const v=$("#hq").value.trim();if(v)location.hash="#/ask/"+encodeURIComponent(v)};$("#hgo").onclick=go;$("#hq").addEventListener("keydown",e=>{if(e.key==="Enter")go()});
@@ -263,12 +264,13 @@ function home(){
 function chapter(cid){
   const c=M.chapters.find(c=>c.id===cid);if(!c)return home();
   openCh.add(c.id);toc(null);
-  const es=c.entries.filter(e=>filterSp(E.indexOf(e)));
-  let h='<div class="box chl"><a class="crumb" href="#/">All chapters</a><h1>'+esc(c.title)+'</h1><div class="hint">'+es.length+(es.length==1?' entry':' entries')+(species?' for '+esc(species):'')+'</div><div class="erows">';
+  const es=c.entries.filter(e=>filterSp(E.indexOf(e)));const cn=chNum(c);
+  let h='<div class="box chl"><a class="crumb" href="#/">Contents</a><div class="kicker">Chapter '+cn+'</div><h1>'+esc(c.title)+'</h1><div class="hint">'+es.length+(es.length==1?' entry':' entries')+(species?' for '+esc(species):'')+'</div><ol class="erows">';
   es.forEach(e=>{const m=e.title.match(/^([^:]+):\s*(.+)$/);
-    h+='<a class="er" href="#/'+e.id+'"><span class="et">'+esc(m?m[1]:e.title)+'</span>'+(m?'<span class="es">'+esc(m[2])+'</span>':'')+'<span class="tags">'+tagList(e).map(s=>'<span class="tag">'+s+'</span>').join("")+'</span></a>'});
+    h+='<li><a class="er" href="#/'+e.id+'"><span class="no">'+cn+'.'+(c.entries.indexOf(e)+1)+'</span><span class="eb"><span class="et">'+esc(m?m[1]:e.title)+'</span>'+(m?'<span class="es">'+esc(m[2])+'</span>':'')+'<span class="sp">'+esc(spText(e))+'</span></span></a></li>'});
+  h+='</ol>';
   if(!es.length)h+='<div class="hint">No entries for this species here.</div>';
-  h+='</div></div>';
+  h+='</div>';
   $("#main").innerHTML=h;window.scrollTo(0,0);
 }
 
@@ -324,7 +326,7 @@ function entry(id,secId){
   const ei=E.indexOf(e);toc(id);
   const ch=M.chapters.find(c=>c.entries.includes(e)),sibs=ch.entries;const k=sibs.indexOf(e);
   const pv=sibs[k-1],nx=sibs[k+1];
-  let h='<article><a class="crumb" href="#/ch/'+ch.id+'">'+esc(ch.title)+'</a><div class="tags">'+tagList(e).map(s=>'<span class="tag">'+s+'</span>').join("")+'</div><h1>'+esc(e.title)+'</h1><div class="srcline">Source: '+e.src.split(",").map(function(s,i){s=s.trim();return '<a href="library.html#'+s+'">'+(i==0?'original lecture notes, slides and cards':(TITLES[s]||'source '+(i+1)))+'</a>'}).join(' &middot; ')+'</div>';
+  let h='<article><a class="crumb" href="#/ch/'+ch.id+'">Chapter '+chNum(ch)+' \u00b7 '+esc(ch.title)+'</a><h1>'+esc(e.title)+'</h1><div class="sp">'+esc(spText(e))+'</div><div class="srcline">Source: '+e.src.split(",").map(function(s,i){s=s.trim();return '<a href="library.html#'+s+'">'+(i==0?'original lecture notes, slides and cards':(TITLES[s]||'source '+(i+1)))+'</a>'}).join(' &middot; ')+'</div>';
   h+=seeAlso(id);h+='<details class="otp"'+(innerWidth>860?' open':'')+'><summary>On this page</summary><div style="margin-top:6px">';
   e.secs.forEach(s=>{h+='<a href="#/'+id+'/'+s.id+'">'+esc(s.h)+'</a>';s.subs.forEach(x=>h+='<a href="#/'+id+'/'+x[0]+'" style="font-weight:400;font-size:13px">'+esc(x[1].replace(/:.*$/,""))+'</a>')});
   h+="</div></details>";
