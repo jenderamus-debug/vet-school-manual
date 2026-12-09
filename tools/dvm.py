@@ -203,13 +203,14 @@ def section(eid, n, h, markup):
     return {"h": h, "id": sid, "html": html, "subs": subs, "text": html_text(html)}
 
 def entry(id, title, keywords, src, secs, species=("Dog", "Cat")):
-    """secs: [(heading, markup), ...]. src: list or comma string of data/ lecture ids."""
+    """secs: [(heading, markup), ...]. src: list or comma string of data/ lecture ids.
+    Stored as a comma string: index.html calls e.src.split(",")."""
     if isinstance(src, str):
         src = [s.strip() for s in src.split(",") if s.strip()]
     if isinstance(species, str):
         species = [s.strip() for s in species.split(",") if s.strip()]
     return {"id": id, "title": title, "species": list(species), "keywords": keywords,
-            "src": list(src), "secs": [section(id, n, h, m) for n, (h, m) in enumerate(secs)]}
+            "src": ", ".join(src), "secs": [section(id, n, h, m) for n, (h, m) in enumerate(secs)]}
 
 def parse_entry_file(path):
     """Entry file format:
