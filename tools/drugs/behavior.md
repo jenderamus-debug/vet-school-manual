@@ -250,9 +250,9 @@
 @name Diphenhydramine
 @aka Benadryl
 @class H1 antihistamine
-@group Behavior
+@group Antipruritics
 @species Dog, Cat
-@src iac-exam-1-behaviour-pharm, sa-dx-tx-exam-4-transfusion-complications, sa-dx-tx-exam-4-envenomation-wheeler, sa-dx-tx-exam-1-oncology-chemo, sa-dx-tx-exam-3-polycythemia-splenic-disorders-and-lymphadenopathies, iac-exam-3-sa-tox-household, iac-exam-3-sa-tox-neuro, surgery-ohe-and-castration-complications
+@src iac-exam-1-behaviour-pharm, sa-dx-tx-exam-5-heartworm-disease, immunology-learning-objectives, sa-dx-tx-exam-4-transfusion-complications, sa-dx-tx-exam-4-envenomation-wheeler, sa-dx-tx-exam-1-oncology-chemo, sa-dx-tx-exam-3-polycythemia-splenic-disorders-and-lymphadenopathies, iac-exam-3-sa-tox-household, iac-exam-3-sa-tox-neuro, surgery-ohe-and-castration-complications
 @see chlorpheniramine, cyproheptadine, dexamethasone
 ## Class and mechanism
 - **H1 receptor antagonist**
@@ -268,12 +268,15 @@
 - **Mast cell tumor**: premedicate before FNA of suspected MCT; spleen with suspected MCT: **2 mg/kg IM** before FNA
 - **Chemotherapy**: diphenhydramine and dexamethasone **before infusion** to prevent anaphylaxis/injection reactions
 - **Insoluble calcium oxalate plants**: combats raphide-induced histamine release
-- **Organophosphate toxicosis**: part of treatment
+- **Organophosphate toxicosis**: possible **antinicotinic** effects
+- Heartworm microfilaricide pretreatment (with steroids)
 - **Patient-induced trauma** after surgery: drowsy meds such as diphenhydramine help
 ## Adverse effects
 - **Atropine-like** (anticholinergic) effects, **sedation**
 ## Contraindications
 - **Hypothyroidism, urinary retention, glaucoma**
+## Limits
+- Antihistamines give little to no benefit for **atopic dermatitis**, severe equine asthma or equine allergic skin disease
 
 @drug chlorpheniramine
 @name Chlorpheniramine
