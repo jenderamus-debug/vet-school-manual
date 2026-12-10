@@ -381,13 +381,14 @@
 @class Potentiated sulfonamide
 @group Antibacterials
 @species Dog, Cat, Horse
-@src pharmacology-exam-1-antibiotics, pharmacology-exam-2-antibiotics, la-dx-tx-final-foal-thorax, la-dx-tx-final-equid-hepatology, la-dx-tx-exam-1-equine-neurology, la-dx-tx-exam-2-sx, la-dx-tx-exam-3-equine-castration, aod-final-repro, aod-1vm-spring-final-urinary, iac-exam-3-lecture-hepatic-and-renal-toxicities, immunology-learning-objectives, immunology-exam-3, sa-dx-tx-exam-3-disorders-of-primary-hemostasis, sa-dx-tx-exam-3-vector-borne-diseases, clinical-pathology-final-thyroid, iac-exam-3-sa-tox-lecture-basics, pcs-pcs-v-midterm-critical-thinking-febrile-dog-and-polyarthropathies
+@src pharmacology-exam-1-antibiotics, pharmacology-exam-2-antibiotics, la-dx-tx-final-foal-thorax, la-dx-tx-final-equid-hepatology, la-dx-tx-exam-1-equine-neurology, la-dx-tx-exam-2-sx, la-dx-tx-exam-3-equine-castration, aod-final-repro, aod-1vm-spring-final-urinary, iac-exam-3-lecture-hepatic-and-renal-toxicities, immunology-learning-objectives, immunology-exam-3, sa-dx-tx-exam-3-disorders-of-primary-hemostasis, sa-dx-tx-exam-3-vector-borne-diseases, clinical-pathology-final-thyroid, iac-exam-3-sa-tox-lecture-basics, pcs-pcs-v-midterm-critical-thinking-febrile-dog-and-polyarthropathies, pharmacology-final-antiprotozoals
 @see trimethoprim-sulfadiazine, clindamycin, pyrimethamine
 ## Class and mechanism
 - Sulfonamide **competes with PABA** in folic acid synthesis; trimethoprim inhibits **dihydrofolate reductase**
 ## Spectrum
 - Gram + aerobes, Pasteurellaceae, **Enterobacteriaceae**; notes conflict on anaerobes (class card says **no anaerobes**)
 ## Uses
+- Antiprotozoal: non-GI protozoa in dogs, cats and horses; Hepatozoon triple therapy
 - Sporadic bacterial cystitis (or amoxicillin); prostatitis and epididymitis (crosses the blood-prostate barrier, but reserve it)
 - Horses: Enterobacterales; **long-term oral TMS for hepatopathy** (weeks to months); sinusitis 2-4 weeks; post-castration hemorrhage (Equisul PO); foal *Pneumocystis* **25-30 mg/kg PO BID**
 - Protozoa: Hepatozoon "triple therapy" (TMS, clindamycin, pyrimethamine)
@@ -435,13 +436,14 @@
 @class Macrolide (azalide)
 @group Antibacterials
 @species Cat, Dog, Horse
-@src pharmacology-exam-1-antibiotics, pharmacology-exam-2-antibiotics, la-dx-tx-exam-2-rhodococcus-equi, la-dx-tx-exam-1-equine-neurology, sa-dx-tx-exam-2-resp-feline-urt, sa-dx-tx-exam-3-vector-borne-diseases, public-health-exam-2-abx-resistance-abx-resistance, public-health-exam-2-abx-resistance
+@src pharmacology-exam-1-antibiotics, pharmacology-exam-2-antibiotics, la-dx-tx-exam-2-rhodococcus-equi, la-dx-tx-exam-1-equine-neurology, sa-dx-tx-exam-2-resp-feline-urt, sa-dx-tx-exam-3-vector-borne-diseases, public-health-exam-2-abx-resistance-abx-resistance, public-health-exam-2-abx-resistance, pharmacology-final-antiprotozoals
 @see clarithromycin, rifampin, atovaquone
 ## Class and mechanism
 - Binds the **50S** subunit; **weak base** that concentrates in low pH; highly lipid soluble, high Vd, long half-life; AUC/MIC
 ## Spectrum
 - Gram + aerobes, Pasteurellaceae, gram + obligate anaerobes, (gram - obligate anaerobes)
 ## Uses
+- Antiprotozoal: non-GI protozoa in cats, toxoplasmosis
 - Cats: gram + and Pasteurellaceae (empiric pick with amoxicillin); feline URI
 - **Babesia and Cytauxzoon**: azithromycin + **atovaquone**
 - *Bartonella*/*Hepatozoon* combinations
@@ -559,13 +561,14 @@
 @class Lincosamide
 @group Antibacterials
 @species Dog, Cat
-@src pharmacology-exam-1-antibiotics, pharmacology-exam-2-antibiotics, iac-exam-2-lecture-local-anesthesia-for-oral-cavity, pcs-pcs-v-midterm-critical-thinking-febrile-dog-and-polyarthropathies, public-health-final-cat-scratch, sa-dx-tx-exam-3-vector-borne-diseases, iac-1vm-spring-final-rabbits
+@src pharmacology-exam-1-antibiotics, pharmacology-exam-2-antibiotics, iac-exam-2-lecture-local-anesthesia-for-oral-cavity, pcs-pcs-v-midterm-critical-thinking-febrile-dog-and-polyarthropathies, public-health-final-cat-scratch, sa-dx-tx-exam-3-vector-borne-diseases, iac-1vm-spring-final-rabbits, pharmacology-final-antiprotozoals
 @see metronidazole, amoxicillin-clavulanate
 ## Class and mechanism
 - Binds the **50S** subunit
 ## Spectrum
 - Gram + aerobes, (Pasteurellaceae, variable), gram + and gram - obligate anaerobes
 ## Uses
+- Antiprotozoal: non-GI protozoa in dogs and cats, toxoplasmosis
 - Dog and cat anaerobes; dental infections: **penetrates biofilm** (twice daily dogs, once daily cats)
 - **Toxoplasmosis** (or pyrimethamine + sulfadiazine); Hepatozoon triple therapy
 ## Adverse effects
@@ -804,13 +807,14 @@
 @class Nitroimidazole
 @group Antibacterials
 @species Dog, Cat, Horse, Reptiles
-@src pharmacology-exam-2-antibiotics, sa-dx-tx-exam-2-neuro-vestibular-ds, sa-dx-tx-exam-2-neuro-lmn-disease, la-dx-tx-exam-1-equine-neurology, la-dx-tx-final-equid-hepatology, la-dx-tx-final-foal-abdomen-colic, la-dx-tx-final-neonatal-sepsis-and-nms-ne, iac-1vm-spring-final-companion-animal-parasites, iac-1vm-spring-final-birds, public-health-final-waterborne-zoonoses, pcs-2vm-fall-final-decision-making, pcs-pcs-v-midterm-critical-thinking-febrile-dog-and-polyarthropathies, sa-dx-tx-exam-1-oncology-chemo, iac-exam-3-sa-tox-liver
+@src pharmacology-exam-2-antibiotics, sa-dx-tx-exam-2-neuro-vestibular-ds, sa-dx-tx-exam-2-neuro-lmn-disease, la-dx-tx-exam-1-equine-neurology, la-dx-tx-final-equid-hepatology, la-dx-tx-final-foal-abdomen-colic, la-dx-tx-final-neonatal-sepsis-and-nms-ne, iac-1vm-spring-final-companion-animal-parasites, iac-1vm-spring-final-birds, public-health-final-waterborne-zoonoses, pcs-2vm-fall-final-decision-making, pcs-pcs-v-midterm-critical-thinking-febrile-dog-and-polyarthropathies, sa-dx-tx-exam-1-oncology-chemo, iac-exam-3-sa-tox-liver, pharmacology-final-antiprotozoals
 @see clindamycin, fenbendazole, diazepam
 ## Class and mechanism
 - Reduced in the anaerobic environment and **disrupts DNA synthesis**
 ## Spectrum
 - **Anaerobes only** (gram + and gram -); no aerobic coverage
 ## Uses
+- Antiprotozoal (non-GI protozoa in dogs and cats; Giardia at higher doses); **no use at all in food animals** (nor other nitroimidazoles)
 - Anaerobes in dogs, cats and horses; foal *Clostridia*; equine hepatopathy (anaerobes matter)
 - **Tetanus** (preferred over penicillin, dogs and horses)
 - **Giardia**: with fenbendazole for 10 days, plus a bath
