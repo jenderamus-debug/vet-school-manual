@@ -21,8 +21,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEYS = ("drug", "name", "aka", "class", "group", "species", "src", "see")
 GROUPS = ["Antibacterials", "Antifungals and antivirals", "Antiparasitics", "Analgesics and local anesthetics",
           "Sedatives and anesthetic agents", "NSAIDs and anti-NGF antibodies", "Glucocorticoids and immunosuppressants",
-          "Antipruritics", "Cardiovascular", "Respiratory", "Gastrointestinal", "Urinary", "Endocrine", "Anticonvulsants",
-          "Behavior", "Ophthalmic", "Musculoskeletal and growth promotants", "Euthanasia agents", "Supplements and other"]
+          "Antipruritics", "Cardiovascular", "Respiratory", "Gastrointestinal", "Urinary", "Endocrine", "Reproductive hormones", "Anticonvulsants",
+          "Behavior", "Ophthalmic", "Musculoskeletal and growth promotants", "Chemotherapy",
+          "Fluids and electrolytes", "Antidotes and decontaminants", "Euthanasia agents", "Supplements and other"]
 
 def parse(path):
     out = []; cur = None; sec = None
