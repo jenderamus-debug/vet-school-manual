@@ -271,7 +271,7 @@
 @group NSAIDs and anti-NGF antibodies
 @species Dog
 @src sa-dx-tx-exam-4-osteoarthritis-barnes, sa-dx-tx-exam-4-tumors-of-the-skeletal-system-warry, iac-exam-3-lecture-hepatic-and-renal-toxicities, iac-exam-3-sa-tox-liver, iac-exam-3-sa-tox-lecture-basics, iac-1vm-fall-iac-exam-2, iac-1vm-fall-small-animal-toxicology-exam-2, clinical-pathology-exam-1-anemia-and-rbc, clinical-pathology-exam-3-pancreas, sa-dx-tx-exam-3-companion-animal-anemia, pathology-exam-3-liver, sa-dx-tx-exam-2-resp-pharynx-and-larynx, pcs-pcs-v-midterm-drug-formulations-and-regulations, pcs-controlled-substances
-@see codeine, n-acetylcysteine, methylene-blue, carprofen
+@see codeine, acetylcysteine, methylene-blue, carprofen
 ## Class and mechanism
 - Acts on **central COX pathways** and **serotonin**; other mechanisms unclear
 ## Uses
