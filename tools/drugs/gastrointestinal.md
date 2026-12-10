@@ -379,7 +379,7 @@
 @class Saline laxative; electrolyte
 @group Gastrointestinal
 @species Horse, Cattle, Dog
-@src la-dx-tx-final-foal-abdomen-colic, la-dx-tx-exam-1-food-animal-neurology, la-dx-tx-exam-1-equine-neurology, iac-exam-3-sa-tox-lecture-basics, pcs-2vm-spring-exam-2-euthanasia-of-large-animals, la-dx-tx-final-prolapse-and-prepuces
+@src la-dx-tx-final-foal-abdomen-colic, la-dx-tx-exam-1-food-animal-neurology, la-dx-tx-exam-1-equine-neurology, iac-exam-3-sa-tox-lecture-basics, pcs-2vm-spring-exam-2-euthanasia-of-large-animals, la-dx-tx-final-prolapse-and-prepuces, pcs-pcs-v-midterm-critical-thinking-euthanasia
 @see mineral-oil, potassium-chloride
 ## Uses
 - Foal meconium impaction (Epsom salts)
@@ -388,6 +388,9 @@
 - **Ventricular tachycardia** (toxicology), with lidocaine and sotalol
 - Hypertonic solution to shrink a cervical prolapse
 - **Euthanasia second step** (IV, supersaturated, with potassium chloride) after the animal is unconscious: causes cardiac arrest without respiratory arrest (gasping)
+## Euthanasia
+- Supersaturated IV magnesium sulfate (or potassium chloride) is **acceptable with conditions**: only after general anesthesia or a captive bolt
+- **Unacceptable** as a primary method in a conscious animal
 
 @drug psyllium
 @name Psyllium

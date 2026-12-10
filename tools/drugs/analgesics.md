@@ -337,6 +337,8 @@
 - Causes false positives on urine illicit drug tests
 ## Euthanasia
 - **Intrathecal lidocaine** (horses/large animals, under general anesthesia only): remove 10-100 mL CSF at the atlanto-occipital space, inject 10-100 mL 2% (60-90 mL for ~1,000 lb; **4 mg/kg**); smooth, little movement, low residue; heart may beat up to 15 min; AVMA acceptable with conditions; unacceptable in conscious animals
+## Euthanasia
+- **Intrathecal lidocaine** is acceptable with conditions in large animals: anesthetize first
 
 @drug bupivacaine
 @name Bupivacaine
