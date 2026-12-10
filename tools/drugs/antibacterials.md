@@ -471,7 +471,7 @@
 @class Macrolide
 @group Antibacterials
 @species Horse
-@src pharmacology-exam-1-antibiotics, la-dx-tx-exam-2-rhodococcus-equi, iac-1vm-spring-final-rabbits, iac-exam-3-lecture-intro-toxicology-neuro-and-assorted
+@src pharmacology-exam-1-antibiotics, la-dx-tx-exam-2-rhodococcus-equi, iac-1vm-spring-final-rabbits, iac-exam-3-lecture-intro-toxicology-neuro-and-assorted, pharmacology-exam-2-vomiting
 @see azithromycin
 ## Uses
 - R. equi (older option; newer macrolides reach higher lung concentrations)
@@ -480,6 +480,10 @@
 - **P-gp inhibitor**: raises risk of toxicity from P-gp substrates; interacts with cyclosporine
 ## Cautions
 - Avoid in rabbits
+## Prokinetic use
+- **Motilin receptor agonist** in GI smooth muscle: induces antral contractions, increases colonic motility (dogs) and LES pressure (cats)
+- Use a **different dose than for infection**
+- Doesn't discriminate by particle size: contractions can be uncomfortable with large particles
 
 @drug tilmicosin
 @name Tilmicosin
