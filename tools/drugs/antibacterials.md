@@ -657,7 +657,7 @@
 - **Arthropathy in young animals** (cartilage defects can be permanent, even from one dose); **not for foals**
 - **Seizures** (high doses)
 - **Blindness in cats** (dose dependent; careful with kidney disease)
-- Bronchodilator notes: do not give bronchodilators with enrofloxacin
+- **Theophylline interaction**: fluoroquinolones raise theophylline concentrations to toxic levels; bronchodilator notes say not to combine them
 ## Legal
 - **No extra-label use in food animals**; FDA banned enrofloxacin in poultry (2005) over *Campylobacter* resistance, which hasn't dropped since (co-selection)
 
