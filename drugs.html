@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drugs - DVM Notebook</title>
+<meta name="theme-color" content="#6b1530">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{--maroon:#6b1530;--line:#e2dcd6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.5}
+button{font:inherit;cursor:pointer}
+header{background:var(--maroon);color:#fff;display:flex;align-items:center;position:sticky;top:0;z-index:30}
+header h1 a{color:#fff;text-decoration:none}
+.wrap{max-width:900px;margin:0 auto;padding:18px 18px 60px}
+.ch main#main{min-height:70vh}
+article ul{margin:6px 0 10px}
+article p{margin:8px 0}
+figure{margin:14px 0;text-align:center}
+.gal{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:flex-start;margin:14px 0}
+.gal figure{margin:0;flex:1 1 30%;min-width:170px;max-width:49%}
+.gal figure img{max-height:230px;width:auto;max-width:100%}
+figure img{max-width:100%;max-height:460px;background:#fff;cursor:zoom-in}
+.ph{height:120px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px}
+.zoom{position:fixed;inset:0;background:rgba(30,10,18,.88);z-index:80;display:flex;align-items:center;justify-content:center;cursor:zoom-out}
+.zoom img{max-width:94vw;max-height:94vh;background:#fff;border-radius:3px}
+article,main{overflow-wrap:break-word}
+details.otp>summary{cursor:pointer;font-weight:700;list-style:none;font-family:var(--sans)}
+details.otp>summary::-webkit-details-marker{display:none}
+details.otp>summary::after{content:' \25BE';color:var(--maroon)}
+.otp a{display:inline-block;margin:2px 14px 2px 0;font-family:var(--sans);font-size:14px}
+/* drug list */
+.dhead h1{font-family:var(--book);font-size:32px;line-height:1.1;margin:0 0 6px;color:var(--ink)}
+.dhead .hint{font-family:var(--book);font-size:15.5px;margin:0 0 14px;max-width:640px}
+.dfind{display:flex;gap:8px;max-width:640px;margin:0 0 14px}
+.dfind input{flex:1;min-width:0;padding:9px 11px;border-radius:5px;border:1px solid var(--rule);background:var(--paper);font-size:16px;font-family:var(--sans);color:var(--ink)}
+.dfind input:focus{outline:2px solid var(--maroon);outline-offset:-1px}
+.views{font-family:var(--sans);font-size:14px;font-weight:600;display:flex;gap:18px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.views a{color:var(--muted);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent;margin-bottom:-1px}
+.views a.cur{color:var(--ink);border-bottom-color:var(--ink)}
+.letters{font-family:var(--sans);font-size:14px;font-weight:600;display:flex;flex-wrap:wrap;gap:2px 0;margin:10px 0 2px}
+.letters a{color:var(--maroon);text-decoration:none;padding:3px 7px}
+.letters a:hover{text-decoration:underline}
+.grp{font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--maroon);margin:30px 0 0;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.grp .n{color:var(--muted);font-weight:600;margin-left:6px;letter-spacing:.3px}
+.dl{list-style:none;margin:0;padding:0}
+.dl a{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.dl .nm{flex:none;width:38%;font-family:var(--book);font-weight:700;font-size:17px;line-height:1.3}
+.dl .cl{flex:1;min-width:0;font-family:var(--book);font-size:15px;color:var(--muted);line-height:1.4}
+.dl a:hover .nm{color:var(--maroon);text-decoration:underline}
+.dl .ak{display:block;font-family:var(--sans);font-weight:400;font-size:12.5px;color:var(--muted);margin-top:1px}
+.dl mark,.snip mark{background:#f3e2c7}
+.snip{display:block;font-family:var(--book);font-size:14.5px;color:#3a3234;margin-top:3px}
+.empty{font-family:var(--book);color:var(--muted);padding:16px 0}
+@media(max-width:600px){
+ .dl a{flex-direction:column;gap:1px}
+ .dl .nm{width:auto}
+ .dhead h1{font-size:27px}
+}
+/* drug page */
+.dclass{font-family:var(--book);font-size:18px;color:var(--muted);line-height:1.4;margin:2px 0 8px}
+.meta{font-family:var(--sans);font-size:13px;color:var(--muted);line-height:1.55;margin:0 0 4px}
+.meta b{color:var(--ink);font-weight:600}
+.meta a{color:var(--muted)}
+.morebtn{font:inherit;font-size:13px;color:var(--maroon);background:none;border:0;padding:0 2px;cursor:pointer;text-decoration:underline}
+.rel{font-family:var(--sans);font-size:14.5px;line-height:1.8}
+.rel a{margin-right:14px;font-weight:600;white-space:nowrap}
+.pn{display:flex;justify-content:space-between;margin-top:44px;gap:24px;border-top:2px solid var(--ink);padding-top:12px}
+.pn a{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);font-family:var(--book);font-size:17px;font-weight:700;line-height:1.3}
+.pn a small{font-family:var(--sans);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:3px}
+.pn a:hover{color:var(--maroon)}
+.flag{font-family:var(--sans);font-size:12px;font-weight:700;color:var(--maroon);letter-spacing:.3px}
+@media(max-width:860px){.wrap{padding:0}}
+@media print{header,.pn,.otp,#secbar,#totop{display:none}}
+</style>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body class="ch dr">
+<header class="nomenu">
+<div class="hrow">
+<h1><a href="index.html">DVM Notebook</a></h1>
+<nav class="pnav" aria-label="Sections"><a href="index.html">Chapters</a><a href="library.html">Cards &amp; Guides</a><a href="images.html">Images</a><a href="drugs.html" class="cur" aria-current="page">Drugs</a></nav>
+</div>
+</header>
+<div class="wrap">
+<main id="main"><p class="empty">Loading drugs...</p></main>
+</div>
+<script>
+let D=null,BYID={},ORDER=[],view="az",lastQ="";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const strip=h=>h.replace(/<\/?(b|i|u|a|em|strong|mark)\b[^>]*>/g,"").replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/\s+/g," ");
+const main=document.getElementById("main");
+/* images: same packs as Chapters */
+const _PK={},_CK={},_UR={};
+function _pk(id){return _PK[id]||(_PK[id]=fetch("img/"+id+".pk.json").then(r=>r.json()))}
+function _chunk(id,k){const key=id+"."+k;return _CK[key]||(_CK[key]=fetch("img/"+id+"."+k+".bin").then(r=>r.arrayBuffer()))}
+async function imgUrl(id,n){const key=id+"/"+n;if(_UR[key])return _UR[key];const p=(await _pk(id))[n];if(!p)throw new Error("missing");const b=await _chunk(id,p[0]);return _UR[key]=URL.createObjectURL(new Blob([b.slice(p[1],p[1]+p[2])],{type:"image/jpeg"}))}
+async function loadFig(f){
+  let u;try{u=await imgUrl(f.dataset.l,f.dataset.i)}catch(e){const p=f.querySelector(".ph");if(p)p.textContent="Image unavailable";return}
+  const im=new Image();im.alt=f.querySelector("figcaption").textContent;
+  im.onload=()=>{const p=f.querySelector(".ph");if(p)f.replaceChild(im,p)};
+  im.onerror=()=>{const p=f.querySelector(".ph");if(p)p.textContent="Image unavailable"};
+  im.addEventListener("click",()=>{const z=document.createElement("div");z.className="zoom";z.innerHTML='<img src="'+u+'">';z.onclick=()=>z.remove();document.body.appendChild(z)});
+  im.src=u;
+}
+let io=null;
+function watchFigs(){if(io)io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);loadFig(e.target)}}),{rootMargin:"600px"});document.querySelectorAll("figure[data-l]").forEach(f=>io.observe(f))}
+/* list */
+function row(d,snip){
+  return '<li><a href="#/d/'+d.id+'"><span class="nm">'+esc(d.name)+(d.aka?'<span class="ak">'+esc(d.aka)+'</span>':'')+'</span><span class="cl">'+esc(d.cls)+(snip?'<span class="snip">'+snip+'</span>':'')+'</span></a></li>';
+}
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")}
+function search(q){
+  const t=norm(q).split(/[^a-z0-9]+/).filter(Boolean);if(!t.length)return null;
+  const head=[],body=[];
+  for(const d of D.drugs){
+    const nm=norm(d.name+" "+d.aka),cl=norm(d.cls+" "+d.group);
+    if(t.every(w=>nm.includes(w)||cl.includes(w))){head.push([nm.startsWith(t[0])?0:t.every(w=>nm.includes(w))?1:2,d]);continue}
+    const tx=d._t||(d._t=norm(d.secs.map(s=>strip(s.html)).join(" ")));
+    if(t.every(w=>tx.includes(w))){
+      const i=tx.indexOf(t[0]),st=Math.max(0,i-70),raw=d.secs.map(s=>strip(s.html)).join(" ");
+      let sn=esc(raw.slice(st,st+190));
+      const rx=new RegExp("("+t.map(w=>w.replace(/[^a-z0-9]/g,"")).join("|")+")[a-z0-9]*","gi");
+      body.push([d,(st>0?"...":"")+sn.replace(rx,m=>"<mark>"+m+"</mark>")+"..."]);
+    }
+  }
+  head.sort((a,b)=>a[0]-b[0]||a[1].name.localeCompare(b[1].name));
+  return {head:head.map(x=>x[1]),body};
+}
+function listHtml(q){
+  if(q){
+    const r=search(q);
+    let h="";
+    if(r.head.length)h+='<ul class="dl">'+r.head.map(d=>row(d)).join("")+"</ul>";
+    if(r.body.length)h+='<div class="grp">Mentioned on these pages<span class="n">'+r.body.length+'</span></div><ul class="dl">'+r.body.map(([d,s])=>row(d,s)).join("")+"</ul>";
+    return h||'<p class="empty">No drug pages match "'+esc(q)+'". Try the main search in Chapters.</p>';
+  }
+  if(view==="cls"){
+    return D.groups.map(g=>{const ds=D.drugs.filter(d=>d.group===g);if(!ds.length)return"";
+      return '<div class="grp" id="g-'+g.replace(/\W+/g,"-")+'">'+esc(g)+'<span class="n">'+ds.length+'</span></div><ul class="dl">'+ds.map(d=>row(d)).join("")+"</ul>"}).join("");
+  }
+  const by={};D.drugs.forEach(d=>{const L=/[a-z]/i.test(d.name[0])?d.name[0].toUpperCase():"#";(by[L]=by[L]||[]).push(d)});
+  const Ls=Object.keys(by).sort();
+  return '<div class="letters">'+Ls.map(L=>'<a href="#" data-j="L-'+L+'">'+L+'</a>').join("")+'</div>'+
+    Ls.map(L=>'<div class="grp" id="L-'+L+'">'+L+'</div><ul class="dl">'+by[L].map(d=>row(d)).join("")+"</ul>").join("");
+}
+function home(){
+  document.title="Drugs - DVM Notebook";
+  main.innerHTML='<div class="dhead"><h1>Drugs</h1><p class="hint">'+D.drugs.length+' drug pages written from your pharmacology decks, the Pharmacology chapter, and the clinical decks that mention each drug. Doses appear only where your cards give them.</p></div>'+
+    '<div class="dfind"><input id="dq" type="search" enterkeyhint="search" placeholder="Find a drug, class or use (try: NK1, MDR1, cats)" autocomplete="off" value="'+esc(lastQ)+'"></div>'+
+    '<div class="views"><a href="#/" data-v="az"'+(view==="az"?' class="cur"':'')+'>A to Z</a><a href="#/" data-v="cls"'+(view==="cls"?' class="cur"':'')+'>By class</a></div><div id="dlist">'+listHtml(lastQ)+'</div>';
+  const inp=document.getElementById("dq");
+  inp.addEventListener("input",()=>{lastQ=inp.value.trim();document.getElementById("dlist").innerHTML=listHtml(lastQ)});
+  main.querySelectorAll(".views a").forEach(a=>a.onclick=ev=>{ev.preventDefault();view=a.dataset.v;lastQ="";inp.value="";main.querySelectorAll(".views a").forEach(x=>x.classList.toggle("cur",x===a));document.getElementById("dlist").innerHTML=listHtml("")});
+}
+function page(id){
+  const d=BYID[id];if(!d){main.innerHTML='<p class="empty">No page for that drug. <a href="#/">All drugs</a></p>';return}
+  document.title=d.name+" - Drugs - DVM Notebook";
+  const i=ORDER.indexOf(id),pv=D.drugs[i-1],nx=D.drugs[i+1];
+  let h='<article><a class="crumb" href="#/">Drugs · '+esc(d.group)+'</a><h1>'+esc(d.name)+'</h1><div class="dclass">'+esc(d.cls)+'</div>';
+  if(d.aka)h+='<div class="meta"><b>Also:</b> '+esc(d.aka)+'</div>';
+  if(d.species.length)h+='<div class="meta"><b>Species in your notes:</b> '+esc(d.species.join(", "))+'</div>';
+  const sl=d.src.split(",").map(s=>{s=s.trim();return '<a href="library.html#'+s+'">'+esc(D.decks[s]||s)+'</a>'});
+  h+='<div class="meta srcline"><b>From:</b> '+(sl.length>5?sl.slice(0,4).join(" · ")+'<span class="more" hidden> · '+sl.slice(4).join(" · ")+'</span> <button type="button" class="morebtn">+ '+(sl.length-4)+' more</button>':sl.join(" · "))+'</div>';
+  if(d.secs.length>2)h+='<details class="otp"'+(innerWidth>860?' open':'')+'><summary>On this page</summary><div style="margin-top:6px">'+d.secs.map(s=>'<a href="#" data-j="'+s.id+'">'+esc(s.h)+'</a>').join("")+(d.see.length?'<a href="#" data-j="rel-'+d.id+'">Related drugs</a>':'')+'</div></details>';
+  h+=d.secs.map(s=>'<h2 id="'+s.id+'">'+esc(s.h)+'</h2>'+s.html).join("");
+  if(d.see.length)h+='<h2 id="rel-'+d.id+'">Related drugs</h2><div class="rel">'+d.see.filter(x=>BYID[x]).map(x=>'<a href="#/d/'+x+'">'+esc(BYID[x].name)+'</a>').join("")+'</div>';
+  h+='<div class="pn">'+(pv?'<a href="#/d/'+pv.id+'"><small>Previous</small>'+esc(pv.name)+'</a>':'<span></span>')+(nx?'<a href="#/d/'+nx.id+'" style="text-align:right"><small>Next</small>'+esc(nx.name)+'</a>':'<span></span>')+'</div></article>';
+  main.innerHTML=h;
+  watchFigs();
+}
+function route(){
+  if(!D)return;
+  const m=location.hash.match(/^#\/d\/([\w-]+)/);
+  if(m){page(m[1]);window.scrollTo(0,0)}else home();
+}
+fetch("data/drugs.json").then(r=>r.json()).then(j=>{D=j;D.drugs.forEach(d=>BYID[d.id]=d);ORDER=D.drugs.map(d=>d.id);route()})
+  .catch(()=>{main.innerHTML='<p class="empty">Could not load the drug list. Check your connection and reload.</p>'});
+window.addEventListener("hashchange",route);
+main.addEventListener("click",ev=>{const mb=ev.target.closest(".morebtn");if(mb){mb.previousElementSibling.hidden=false;mb.remove();return}const a=ev.target.closest("a[data-j]");if(!a)return;ev.preventDefault();const t=document.getElementById(a.dataset.j);if(t)t.scrollIntoView({behavior:"instant",block:"start"})});
+</script>
+<script src="ui.js"></script>
+</body>
+</html>
