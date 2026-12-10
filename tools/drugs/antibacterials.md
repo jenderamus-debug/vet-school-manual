@@ -228,7 +228,7 @@
 @class 1st-generation cephalosporin
 @group Antibacterials
 @species Dog, Cat
-@src pharmacology-exam-1-antibiotics, surgery-2vm-spring-exam-1-abd-surgeries, surgery-limb-amputation-techniques, sa-dx-tx-exam-4-limb-amputation-gasson, iac-exam-3-sa-tox-neuro, pcs-pcs-v-midterm-drug-formulations-and-regulations
+@src pharmacology-exam-1-antibiotics, surgery-2vm-spring-exam-1-abd-surgeries, surgery-limb-amputation-techniques, sa-dx-tx-exam-4-limb-amputation-gasson, iac-exam-3-sa-tox-neuro, pcs-pcs-v-midterm-drug-formulations-and-regulations, pharmacology-exam-3-ophthalmic
 @see cephalexin, ceftazidime
 ## Spectrum
 - Gram + aerobes (covers staph skin flora), Pasteurellaceae, gram + obligate anaerobes
@@ -238,6 +238,9 @@
 - Compounded for the eye
 ## Legal
 - Prohibited for extra-label use in cattle, swine, chickens and turkeys (labeled uses only)
+## Ophthalmic use
+- **5% compounded ophthalmic solution**: augmented gram-positive coverage for stromal ulcers, usually added to a fluoroquinolone
+- Covers the gram-positive and anaerobic gaps left by ofloxacin or ciprofloxacin
 
 @drug cephalexin
 @name Cephalexin
@@ -471,7 +474,7 @@
 @class Macrolide
 @group Antibacterials
 @species Horse
-@src pharmacology-exam-1-antibiotics, la-dx-tx-exam-2-rhodococcus-equi, iac-1vm-spring-final-rabbits, iac-exam-3-lecture-intro-toxicology-neuro-and-assorted, pharmacology-exam-2-vomiting
+@src pharmacology-exam-1-antibiotics, la-dx-tx-exam-2-rhodococcus-equi, iac-1vm-spring-final-rabbits, iac-exam-3-lecture-intro-toxicology-neuro-and-assorted, pharmacology-exam-2-vomiting, pharmacology-exam-3-ophthalmic
 @see azithromycin
 ## Uses
 - R. equi (older option; newer macrolides reach higher lung concentrations)
@@ -484,6 +487,10 @@
 - **Motilin receptor agonist** in GI smooth muscle: induces antral contractions, increases colonic motility (dogs) and LES pressure (cats)
 - Use a **different dose than for infection**
 - Doesn't discriminate by particle size: contractions can be uncomfortable with large particles
+## Ophthalmic use
+- **Ophthalmic ointment**: feline *Chlamydophila* and *Mycoplasma* conjunctivitis, feline herpesvirus-1 keratoconjunctivitis
+- Intracellular penetration helps with *Chlamydophila* and *Mycoplasma*
+- Mid frequency (3-4 times daily); ointments are for superficial disorders
 
 @drug tilmicosin
 @name Tilmicosin
@@ -696,7 +703,7 @@
 @name Ciprofloxacin
 @class Fluoroquinolone
 @group Antibacterials
-@src pharmacology-exam-2-antibiotics
+@src pharmacology-exam-2-antibiotics, pharmacology-exam-3-ophthalmic
 @see enrofloxacin
 ## Uses
 - Active metabolite of enrofloxacin; covers *Pseudomonas*
@@ -704,6 +711,10 @@
 - **Avoid**: highly variable oral bioavailability in dogs, cats and horses (could absorb all or none)
 ## Legal
 - No extra-label use in food animals
+## Ophthalmic use
+- Ophthalmic solution (or ofloxacin): **stromal ulcers and abscesses where gram-negative coverage is the priority**
+- Ofloxacin and ciprofloxacin have comparable pharmacokinetics and susceptibility; pick by cost and availability
+- Add coverage for gram-positives and anaerobes (5% cefazolin covers both)
 
 @drug danofloxacin
 @name Danofloxacin
@@ -722,10 +733,13 @@
 @class Fluoroquinolone
 @group Antibacterials
 @species Horse
-@src la-dx-tx-exam-2-rhodococcus-equi
+@src la-dx-tx-exam-2-rhodococcus-equi, pharmacology-exam-3-ophthalmic
 @see azithromycin
 ## Uses
 - Some vets use it for macrolide-resistant *R. equi* even though fluoroquinolones aren't recommended in foals
+## Ophthalmic use
+- Ophthalmic solution (or gatifloxacin): stromal ulcers and abscesses where **gram-negative and gram-positive** coverage is the priority
+- **Biggest gun we have**; use judiciously
 
 @drug amikacin
 @name Amikacin
@@ -758,7 +772,7 @@
 @class Aminoglycoside
 @group Antibacterials
 @species Horse, Dog, Cat
-@src pharmacology-exam-2-antibiotics, la-dx-tx-exam-2-rhodococcus-equi, la-dx-tx-final-equid-hepatology, la-dx-tx-final-neonatal-sepsis-and-nms-ne, la-dx-tx-final-foal-thorax, aod-final-equine-repro, la-dx-tx-exam-3-mare-bse-part-2, pcs-pcs-v-midterm-drug-formulations-and-regulations, pcs-pcs-v-midterm-critical-thinking-febrile-dog-and-polyarthropathies, pcs-pcs-v-midterm-critical-thinking-fracture-stabilization, pathology-exam-3-eye-and-ear, sa-dx-tx-exam-2-neuro-vestibular-ds, public-health-final-tick-borne, iac-exam-3-lecture-hepatic-and-renal-toxicities
+@src pharmacology-exam-2-antibiotics, la-dx-tx-exam-2-rhodococcus-equi, la-dx-tx-final-equid-hepatology, la-dx-tx-final-neonatal-sepsis-and-nms-ne, la-dx-tx-final-foal-thorax, aod-final-equine-repro, la-dx-tx-exam-3-mare-bse-part-2, pcs-pcs-v-midterm-drug-formulations-and-regulations, pcs-pcs-v-midterm-critical-thinking-febrile-dog-and-polyarthropathies, pcs-pcs-v-midterm-critical-thinking-fracture-stabilization, pathology-exam-3-eye-and-ear, sa-dx-tx-exam-2-neuro-vestibular-ds, public-health-final-tick-borne, iac-exam-3-lecture-hepatic-and-renal-toxicities, pharmacology-exam-3-ophthalmic
 @see amikacin, penicillin-g
 ## Spectrum
 - Gram + aerobes (no strep), Pasteurellaceae, Enterobacteriaceae, Pseudomonas; no anaerobes
@@ -771,6 +785,8 @@
 - **Nephrotoxic** (raises creatinine; worse long term), **ototoxic** (especially cats; vestibular signs before hearing loss; cochlear hair cell degeneration), neuromuscular blockade
 ## Legal
 - Voluntary moratorium on extra-label use in ruminants
+## Ophthalmic use
+- Ophthalmic solution: superficial ulcers and superficial stromal ulcers, chosen by **culture and sensitivity**
 
 @drug neomycin
 @name Neomycin
@@ -790,10 +806,12 @@
 @class Aminoglycoside
 @group Antibacterials
 @species Dog, Horse
-@src pharmacology-exam-2-antibiotics
+@src pharmacology-exam-2-antibiotics, pharmacology-exam-3-ophthalmic
 @see amikacin
 ## Uses
 - **Ophthalmic** formulation: *Pseudomonas* eye infections in dogs and horses
+## Ophthalmic solution
+- Superficial ulcers and superficial stromal ulcers, chosen by **culture and sensitivity**
 
 @drug streptomycin
 @name Streptomycin

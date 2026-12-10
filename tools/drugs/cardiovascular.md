@@ -120,7 +120,7 @@
 @class Osmotic diuretic
 @group Cardiovascular
 @species Dog, Cat, Horse
-@src pharmacology-exam-2-cardiovascular, sa-dx-tx-exam-2-neuro-intracranial-ds, la-dx-tx-exam-1-equine-neurology, la-dx-tx-final-equid-hepatology, la-dx-tx-final-neonatal-sepsis-and-nms-ne, iac-exam-3-sa-tox-neuro, iac-exam-3-sa-tox-liver, iac-exam-3-lecture-intro-toxicology-neuro-and-assorted, anesthesia-exam-2-anesthetic-complications, clinical-pathology-exam-3-acid-base
+@src pharmacology-exam-2-cardiovascular, sa-dx-tx-exam-2-neuro-intracranial-ds, la-dx-tx-exam-1-equine-neurology, la-dx-tx-final-equid-hepatology, la-dx-tx-final-neonatal-sepsis-and-nms-ne, iac-exam-3-sa-tox-neuro, iac-exam-3-sa-tox-liver, iac-exam-3-lecture-intro-toxicology-neuro-and-assorted, anesthesia-exam-2-anesthetic-complications, clinical-pathology-exam-3-acid-base, pharmacology-exam-3-ophthalmic
 @see furosemide
 ## Class and mechanism
 - Sugar that is minimally metabolized and **excreted unchanged**; moves water along an osmotic gradient (brain, proximal tubule, loop of Henle)
@@ -140,6 +140,11 @@
 - Initial rapid plasma volume expansion can **precipitate CHF**
 - Hypovolemia from diuresis; electrolyte shifts (monitor); a cause of hyponatremia
 - **Rebound increase in ICP** with repeated dosing
+## Glaucoma use
+- Osmotic diuretic that **dehydrates the eye** (and the animal)
+- **Emergency stabilization of primary glaucoma**; one of three common glaucoma drugs in dogs with dorzolamide/timolol and latanoprost
+- Your notes: 1 gram IV bolus, given **with a filter**
+- Contraindications: **renal disease, CHF, diabetes mellitus**
 
 @drug benazepril
 @name Benazepril

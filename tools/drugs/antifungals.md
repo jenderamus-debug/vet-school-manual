@@ -67,7 +67,7 @@
 @class Azole antifungal (systemic)
 @group Antifungals and antivirals
 @species Dog, Cat, Horse
-@src pharmacology-exam-2-antifungals, sa-dx-tx-exam-2-resp-fungal, pcs-pcs-v-midterm-drug-formulations-and-regulations
+@src pharmacology-exam-2-antifungals, sa-dx-tx-exam-2-resp-fungal, pcs-pcs-v-midterm-drug-formulations-and-regulations, pharmacology-exam-3-ophthalmic
 @see itraconazole, fluconazole
 ## Uses
 - **Systemic *Aspergillus* and other molds**; **not active against *Sporothrix***
@@ -78,6 +78,9 @@
 ## Adverse effects
 - GI upset, hepatotoxicity, teratogenic
 - **CNS signs** and **visual changes (staring)**
+## Ophthalmic solution
+- **1% solution**: equine empiric choice for **stromal ulcers and abscesses** in subtropical and tropical regions
+- Expensive; only compounded options
 
 @drug posaconazole
 @name Posaconazole
@@ -95,11 +98,14 @@
 @class Azole antifungal (topical)
 @group Antifungals and antivirals
 @species Dog, Cat, Cattle, Horse
-@src pharmacology-exam-2-antifungals, sa-dx-tx-exam-2-resp-fungal, la-dx-tx-exam-1-food-animal-dermatology, aod-final-equine-repro
+@src pharmacology-exam-2-antifungals, sa-dx-tx-exam-2-resp-fungal, la-dx-tx-exam-1-food-animal-dermatology, aod-final-equine-repro, pharmacology-exam-3-ophthalmic
 @see ketoconazole, clotrimazole
 ## Uses
 - **Topical only** (systemic toxicity); medicated shampoos (potentiated with chlorhexidine)
 - Food animal dermatophytosis; fungal endometritis in mares
+## Ophthalmic use
+- **1% or 2% cream**: equine empiric choice for superficial fungal ulcers in subtropical and tropical regions
+- OTC and cost effective
 
 @drug clotrimazole
 @name Clotrimazole
@@ -162,10 +168,13 @@
 @class Polyene antifungal (topical)
 @group Antifungals and antivirals
 @species Horse
-@src aod-final-equine-repro
+@src aod-final-equine-repro, pharmacology-exam-3-ophthalmic
 @see amphotericin-b
 ## Uses
 - Topical for fungal endometritis in mares (with amphotericin B, ketoconazole, fluconazole or miconazole); treat 7-10 days or longer; yeast has a better prognosis than hyphal fungi
+## Ophthalmic use
+- **5% ophthalmic solution**: equine empiric choice for superficial fungal ulcers in subtropical and tropical regions
+- Expensive
 
 @drug terbinafine
 @name Terbinafine
@@ -248,12 +257,14 @@
 @class Antiviral (nucleoside analogue)
 @group Antifungals and antivirals
 @species Cat
-@src aod-1vm-spring-exam-1-viruses-herpesviridae, sa-dx-tx-exam-2-resp-feline-urt
+@src aod-1vm-spring-exam-1-viruses-herpesviridae, sa-dx-tx-exam-2-resp-feline-urt, pharmacology-exam-3-ophthalmic
 @see acyclovir, l-lysine
 ## Uses
 - Feline herpesvirus URI: the most studied systemic antiviral, **inconsistent results**; maybe most valuable in kittens and shelter/foster settings
 ## Class and mechanism
 - Same as acyclovir
+## Ophthalmic use
+- Oral antiviral for the eye: 125 mg or 500 mg tablets, listed with cidofovir and lysine
 
 @drug ganciclovir
 @name Ganciclovir
@@ -282,11 +293,13 @@
 @class Amino acid supplement
 @group Antifungals and antivirals
 @species Cat, Horse
-@src sa-dx-tx-exam-2-resp-feline-urt, iac-exam-2-nutrition-equine
+@src sa-dx-tx-exam-2-resp-feline-urt, iac-exam-2-nutrition-equine, pharmacology-exam-3-ophthalmic
 @see famciclovir
 ## Uses
 - Some advocate it for feline herpesvirus, but **supportive data haven't been shown**
 - Horses: lysine is an essential amino acid (over 0.65% of diet)
+## Ophthalmic use
+- Listed with cidofovir and famciclovir as an antiviral eye therapy
 
 @drug oseltamivir
 @name Oseltamivir
