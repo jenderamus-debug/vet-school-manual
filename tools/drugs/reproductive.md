@@ -286,8 +286,8 @@
 @aka Equity
 @class Anti-GnRH vaccine
 @group Reproductive hormones
-@species Horse
-@src la-dx-tx-exam-3-manipulation-of-estrus, la-dx-tx-exam-3-infectious-infertility-in-the-mare
+@species Horse, Cattle
+@src la-dx-tx-exam-3-manipulation-of-estrus, la-dx-tx-exam-3-infectious-infertility-in-the-mare, surgery-farm-animal-castration
 @see deslorelin
 ## Mechanism
 - **GnRH antibody binds GnRH**: no FSH, no big follicles, no LH, no ovulation
@@ -297,6 +297,10 @@
 - Temporary: 6-12 months
 ## Notes
 - Don't use exogenous testosterone in carrier stallions: it hurts the testis
+## Immunocastration in cattle
+- Anti-GnRH vaccine as a non-surgical castration method
+- Increases live weight, hot carcass weight and ADG in feedlot cattle
+- Testosterone only drops for about 6 months; **doesn't fix mounting or aggression**
 
 @drug melatonin
 @name Melatonin
