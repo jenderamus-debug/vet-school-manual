@@ -53,6 +53,7 @@ def build():
     dup = {i for i in ids if ids.count(i) > 1}
     err = ["duplicate id " + i for i in sorted(dup)]; warn = []
     decks = {os.path.basename(p)[:-5] for p in glob.glob(os.path.join(ROOT, "data", "*.json"))}
+    listed = {x["id"] for x in json.load(open(os.path.join(ROOT, "data", "index.json")))}
     drugs = []
     for d in raw:
         for k in ("name", "class", "group", "src"):
@@ -60,6 +61,7 @@ def build():
         if d.get("group") not in GROUPS: err.append("%s: unknown group %r" % (d["id"], d.get("group")))
         for s in lst(d.get("src")):
             if s not in decks: err.append("%s: unknown src %s" % (d["id"], s))
+            elif s not in listed: err.append("%s: src %s is not in data/index.json (no page to link)" % (d["id"], s))
         for s in lst(d.get("see")):
             if s not in ids: (err if "--strict" in sys.argv else warn).append("%s: unknown see %s" % (d["id"], s))
         secs = []
